@@ -146,9 +146,8 @@ question, try the [FAQ](faq.md).
 
 ## Still stuck
 
-- **Settings ▸ Advanced** has *Record diagnostic debug logging*, and the
-  Settings dialog has **Export Debug Log** at the bottom. Turn logging on,
-  reproduce the problem, then export.
+- **Settings ▸ Advanced** has *Record diagnostic debug logging* and **Export
+  Debug Log**. Turn logging on, reproduce the problem, then export.
 - Check the [FAQ](faq.md) for whether the behaviour is intentional.
 - If you are comfortable with the code, the technical documents live one
   directory up: [Architecture](../ARCHITECTURE.md),

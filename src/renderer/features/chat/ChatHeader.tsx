@@ -4,6 +4,8 @@ import { AppIcon } from '../../components/AppIcon';
 type ChatHeaderProps = {
   /** Title of the conversation on screen, or `null` when none exists yet. */
   readonly conversationTitle: string | null;
+  /** Whether the sessions list is available or loading (shows Back button). */
+  readonly showBackButton?: boolean;
   readonly isArchived: boolean;
   readonly canCreateSession: boolean;
   readonly backButtonRef: RefObject<HTMLButtonElement | null>;
@@ -23,6 +25,7 @@ const ICON_BUTTON =
  */
 export function ChatHeader({
   conversationTitle,
+  showBackButton = conversationTitle !== null,
   isArchived,
   canCreateSession,
   backButtonRef,
@@ -31,17 +34,19 @@ export function ChatHeader({
 }: ChatHeaderProps) {
   return (
     <div className="chat-design-header flex shrink-0 items-center gap-2">
-      <button
-        ref={backButtonRef}
-        type="button"
-        data-testid="back-to-sessions-button"
-        onClick={onOpenSessions}
-        aria-label="Back to conversations"
-        title="Back to conversations"
-        className={ICON_BUTTON}
-      >
-        <AppIcon name="back" size={14} />
-      </button>
+      {showBackButton && (
+        <button
+          ref={backButtonRef}
+          type="button"
+          data-testid="back-to-sessions-button"
+          onClick={onOpenSessions}
+          aria-label="Back to conversations"
+          title="Back to conversations"
+          className={ICON_BUTTON}
+        >
+          <AppIcon name="back" size={14} />
+        </button>
+      )}
       <h2
         data-testid="chat-conversation-line"
         title={conversationTitle ?? undefined}

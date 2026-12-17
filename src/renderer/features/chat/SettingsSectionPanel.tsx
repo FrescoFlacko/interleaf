@@ -19,6 +19,8 @@ import { AboutUpdatesPanel } from './AboutUpdatesPanel';
 type SectionPanelProps = SettingsSectionProps & {
   readonly availableProfiles: readonly AgentProfile[];
   readonly workingDirectories: readonly AgentWorkingDirectory[];
+  readonly onExportDebugLog?: (() => void) | undefined;
+  readonly exportingDebugLog?: boolean | undefined;
 };
 
 /** Every section except AI Providers, which the dialog renders with its rows. */
@@ -31,7 +33,7 @@ const SECTION_PANELS: Readonly<Record<Exclude<SettingsSection, 'ai'>, (props: Se
   general: (props) => <GeneralSettingsSection settings={props.settings} onChange={props.onChange} />,
   library: (props) => <LibrarySettingsSection settings={props.settings} onChange={props.onChange} />,
   privacy: (props) => <PrivacySettingsSection settings={props.settings} onChange={props.onChange} />,
-  advanced: (props) => <AdvancedSettingsSection settings={props.settings} onChange={props.onChange} />,
+  advanced: (props) => <AdvancedSettingsSection settings={props.settings} onChange={props.onChange} onExportDebugLog={props.onExportDebugLog} exportingDebugLog={props.exportingDebugLog} />,
   sandboxing: (props) => <SandboxingSettingsSection settings={props.settings} onChange={props.onChange} />,
   about: (props) => <AboutUpdatesPanel settings={props.settings} onChange={props.onChange} />,
 };

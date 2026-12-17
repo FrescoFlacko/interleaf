@@ -221,7 +221,7 @@ describe('Clean Context control', () => {
     expect(within(bar).queryByTestId('chat-clean-context-trigger')).toBeNull();
     expect(bar.textContent).not.toContain('Clean Context');
     const summary = screen.getByTestId('chat-context-summary');
-    expect(summary).toHaveAccessibleName(`Context, 1 item: ${chip.displayLabel}`);
+    expect(summary).toHaveAccessibleName(`Context ${chip.displayLabel}`);
     expect(summary.textContent).toContain(chip.displayLabel);
     // Compaction is reached through the wheel at the shelf's edge, not a button of its own.
     expect(await within(bar).findByTestId('chat-context-budget')).toBeTruthy();

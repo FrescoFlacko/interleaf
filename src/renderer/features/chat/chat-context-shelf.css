@@ -14,14 +14,18 @@
   gap: 4px;
   min-width: 0;
   min-height: 32px;
-  margin: 0 10px;
-  padding: 2px 4px 2px 2px;
+  margin: 0;
+  padding: 2px 6px 2px 6px;
   border: 1px solid var(--border-subtle);
   border-bottom: 0;
-  border-radius: 8px 8px 0 0;
+  border-radius: 12px 12px 0 0;
   background: var(--bg-surface);
   color: var(--text-secondary);
   font: 400 12px/16px 'Inter', Arial, sans-serif;
+}
+.chat-composer-stack:has(.chat-context-shelf) .chat-design-composer {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 .chat-context-shelf[data-budget-level="warning"] { border-color: color-mix(in srgb, var(--warning) 55%, var(--border-subtle)); }
 .chat-context-shelf[data-budget-level="error"] { border-color: color-mix(in srgb, var(--danger) 60%, var(--border-subtle)); }

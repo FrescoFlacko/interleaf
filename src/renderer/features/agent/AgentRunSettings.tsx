@@ -14,7 +14,7 @@ import { agentProfileView } from './agent-profile-view';
 import { findProfileEditorDefinition } from './profile-preferences';
 import { agentModelOptions, executionModeOptions, isInstalled } from './agent-run-options';
 
-const SECTION = 'flex flex-col gap-2 px-4 py-3';
+const SECTION = 'flex flex-col gap-1.5 px-3.5 py-2.5';
 const FIELD_LABEL = 'text-xs font-medium text-text-secondary';
 const CAPTION = 'text-xs text-text-secondary';
 
@@ -110,7 +110,7 @@ export function AgentRunSettings({ disabled, onModeChange, onModelChange }: Agen
               dialog. The picker only marks the selection, and says so. */}
           <p id="agent-execution-help" className={`${CAPTION} min-w-0 flex-1`}>
             {executionMode === 'auto-isolated'
-              ? 'Git repositories resolve to Isolated Worktree; non-Git directories resolve to Isolated Directory Copy.'
+              ? 'Runs in an isolated worktree (Git) or isolated copy.'
               : AGENT_EXECUTION_MODE_INFO[executionMode].description}
             {directWorkspaceMode ? ' You confirm this mode in a system dialog before it runs.' : ''}
           </p>
@@ -147,12 +147,9 @@ function WorkingDirectoryField({ disabled }: { readonly disabled: boolean }): Re
         </Button>
       </div>
       <p className={CAPTION} data-testid="agent-working-directory-source">
-        {workingDirectorySourceLabel(workingDirectory !== null, workingDirectorySource)}
-        <span>
-          {workingDirectory === null
-            ? ' · Choose the project folder the agent should work in.'
-            : ' · Agent runs start in this folder. Choose… to use another.'}
-        </span>
+        {workingDirectory === null
+          ? 'Choose the project folder the agent should work in.'
+          : `${workingDirectorySourceLabel(true, workingDirectorySource)} · Runs start in this folder.`}
       </p>
     </div>
   );
@@ -170,8 +167,8 @@ function modelCaption(profile: AgentProfile | undefined): string {
   if (!profile.capabilities.modelSelection) return `${profile.name} does not support choosing a model.`;
   if (profile.availableModels.length > 0) return 'Used for the next run. Resuming a session keeps the model it started with.';
   return profile.isCustom
-    ? 'Add a default model to this custom profile, under Custom profiles, to choose one here.'
-    : `${profile.name} did not list any models. Add the ones it accepts in its AI Providers settings.`;
+    ? 'Add a default model under Custom profiles.'
+    : `${profile.name} did not list any models.`;
 }
 
 /**

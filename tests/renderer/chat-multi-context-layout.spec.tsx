@@ -197,7 +197,7 @@ describe('chat composer with several attached page contexts', () => {
     renderComposerWithContext();
     const bar = screen.getByTestId('chat-context-bar');
     const summary = screen.getByTestId('chat-context-summary');
-    expect(summary).toHaveAccessibleName('Context, 6 items: Pages 12–14');
+    expect(summary).toHaveAccessibleName('Context Pages 12–14 +5');
     expect(summary.querySelector('.chat-context-shelf-count')).toHaveTextContent('+5');
     // The shelf is docked directly on top of the composer card, above the field.
     expect(bar.nextElementSibling?.querySelector('#chat-composer')).not.toBeNull();

@@ -37,9 +37,8 @@ describe('application header brand mark', () => {
     const mark = screen.getByTestId('app-header-logo');
     const image = mark.querySelector('img');
     expect(image?.getAttribute('src')).toMatch(/interleaf-logo/u);
-    // A light tile behind the opaque raster, so a dark palette does not frame
-    // the logo with a bright rectangle.
-    expect(mark.className).toContain('bg-white');
+    // Transparent PNG renders directly on the themed header without an opaque white tile.
+    expect(mark.className).not.toContain('bg-white');
     // Decorative: the readable product name is the adjacent text node.
     expect(image?.getAttribute('alt')).toBe('');
     expect(image?.getAttribute('aria-hidden')).toBe('true');

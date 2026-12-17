@@ -45,10 +45,10 @@ export function LibraryNavItem({
       data-testid={testId}
       {...dropProps}
       onClick={onSelect}
-      className={`flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-base font-medium transition-colors ${activeClass} ${dropClass}`}
+      className={`flex min-h-8 items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${activeClass} ${dropClass}`}
     >
-      <AppIcon name={icon} size={18} className="shrink-0" />
-      <span>{label}</span>
+      <AppIcon name={icon} size={16} className="shrink-0" />
+      <span className="truncate">{label}</span>
     </button>
   );
 }

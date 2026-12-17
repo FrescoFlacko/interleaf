@@ -22,7 +22,7 @@ describe('settings rail', () => {
   it('names AI providers, agent working directories and custom agent profiles', () => {
     const labels = SETTINGS_RAIL.map((entry) => entry.label);
     expect(labels).toContain('AI Providers');
-    expect(labels).toContain('Agent Working Directories');
+    expect(labels).toContain('Working Directories');
     expect(labels).toContain('Custom Profiles');
     // No rail label may contain another's: two entries share the profiles
     // panel, and a name that matched both would make either unaddressable.
@@ -120,7 +120,7 @@ describe('Settings dialog rail sections', () => {
     for (const entry of SETTINGS_RAIL) {
       expect(screen.getAllByTestId(`settings-rail-${entry.id}`)).toHaveLength(1);
     }
-    expect(rail.textContent).toContain('Agent Working Directories');
+    expect(rail.textContent).toContain('Working Directories');
     expect(rail.textContent).toContain('Custom Profiles');
   });
 

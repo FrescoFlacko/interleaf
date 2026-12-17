@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { ChatContextItem, ChatSourceEnvelopeItem } from '@shared/types/ai';
+import { formatPageOrUnitLabel } from '@shared/chat-citation-label';
 import type { DocumentLocation } from '@shared/types/document';
 import type { ContextChunk, ContextDocument } from './context-repository';
 
@@ -101,10 +102,10 @@ export function formatSourceLabel(
   const trimmedPage = pageLabel?.trim();
   const trimmedHeading = heading?.trim();
   if (trimmedPage && trimmedHeading) {
-    return `Page ${trimmedPage} · ${trimmedHeading}`;
+    return `${formatPageOrUnitLabel(trimmedPage)} · ${trimmedHeading}`;
   }
   if (trimmedPage) {
-    return `Page ${trimmedPage}`;
+    return formatPageOrUnitLabel(trimmedPage);
   }
   if (trimmedHeading) {
     return trimmedHeading;

@@ -140,19 +140,20 @@ afterEach(() => {
 });
 
 describe('where the open note box sits', () => {
-  it('opens at the bar\'s own top-left above a selection near the top, covering the passage rather than flipping below', () => {
+  it('anchors below a selection near the top so the passage stays visible while writing a note', () => {
     mountReader();
-    // Room above for the bar, not for the open box: it used to flip below.
     selectPassage({ left: 300, top: 160, width: 200, height: 20 });
     renderWithChatStore(chat, <AnnotationSelectionToolbar />);
     const collapsed = placed();
     expect(collapsed.top + COLLAPSED.height).toBeLessThanOrEqual(160);
 
     openNote();
-    expect(placed()).toEqual(collapsed);
+    const open = placed();
+    expect(open.left).toBe(collapsed.left);
+    expect(open.top).toBeGreaterThanOrEqual(180);
   });
 
-  it('grows down from the bar above a mid-page selection, keeping its top and left', () => {
+  it('anchors below a mid-page selection and stays put while typing', () => {
     mountReader();
     selectPassage({ left: 300, top: 400, width: 200, height: 20 });
     renderWithChatStore(chat, <AnnotationSelectionToolbar />);
@@ -160,11 +161,11 @@ describe('where the open note box sits', () => {
     expect(collapsed.top + COLLAPSED.height).toBeLessThanOrEqual(400);
     openNote();
     const open = placed();
-    expect(open.top).toBe(collapsed.top);
+    expect(open.top).toBeGreaterThanOrEqual(420);
     expect(open.left).toBe(collapsed.left);
     // Typing re-renders the box; it does not move.
     fireEvent.change(screen.getByRole('textbox', { name: 'Note on selected text' }), { target: { value: 'A thought' } });
-    expect(placed()).toEqual(collapsed);
+    expect(placed()).toEqual(open);
   });
 
   it('moves up by only the least that keeps a box near the reader\'s foot inside it', () => {

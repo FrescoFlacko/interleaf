@@ -69,8 +69,9 @@ steps, shown as **Step 1 of 4** through **Step 4 of 4**.
 
 Then choose **Start reading**.
 
-> **In a hurry?** Every step is optional. Use **Skip AI setup** on the AI steps,
-> **Finish later** to close the dialog, or the **Close setup** button (×) in the
+> **In a hurry?** Every step is optional. Use **Skip setup** on the welcome step,
+> **Skip AI setup** on the AI steps, **Finish later** on later steps, or the
+> **Close setup** button (×) in the
 > corner. You can reopen the whole flow later from **Settings ▸ General ▸ Guided
 > setup ▸ Run guided setup**.
 

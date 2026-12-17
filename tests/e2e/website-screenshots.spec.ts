@@ -264,7 +264,7 @@ test.describe('Website screenshots from an isolated demo library', () => {
 
     // Agent: the same passage attached to a new task; no folder, no run.
     await selectPdfPhrase(app, 44, 'Hanoi ( n , src , dst , tmp )');
-    await app.window.getByTestId('annotation-selection-toolbar').getByRole('button', { name: 'Submit selected passage to agent' }).click();
+    await app.window.getByTestId('annotation-selection-toolbar').getByRole('button', { name: 'Submit to agent (selected passage)' }).click();
     await expect(app.window.getByLabel('Task description')).toBeVisible();
     await app.window.getByLabel('Task description').fill('Build an interactive Tower of Hanoi visualiser from the attached pseudocode, with a step-through control.');
     await expect(app.window.getByTestId('agent-context-summary')).toBeVisible();

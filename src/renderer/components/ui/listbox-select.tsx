@@ -39,8 +39,8 @@ export type SelectProps<V extends string> = {
 };
 
 const TRIGGER_VARIANTS = {
-  field: 'w-full rounded-md border border-border-strong bg-bg-primary pl-3 text-text-primary hover:bg-bg-surface',
-  inline: 'rounded-sm px-1 py-0.5 text-xs text-text-secondary hover:text-text-primary',
+  field: 'w-full rounded-lg border border-border-strong/55 bg-bg-primary pl-3 text-text-primary transition-colors hover:border-border-strong hover:bg-bg-surface',
+  inline: 'min-h-7 rounded-md px-2 py-1 text-xs text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary',
   chip: 'companion-picker',
 } as const;
 

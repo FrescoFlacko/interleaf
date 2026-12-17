@@ -1,3 +1,4 @@
+import { formatPageOrUnitLabel } from '@shared/chat-citation-label';
 import { CHAT_MAX_PAGE_RANGE } from '@shared/constants/ai';
 import { InterleafError } from '@shared/errors/interleaf-error';
 import type { ChatContextAttachInput } from '@shared/types/ai';
@@ -87,7 +88,7 @@ function locationContext(input: AttachInput<'location'>, chunk: ContextChunk | n
     excerptText: chunk.text,
     location: chunk.location,
     provenance: { pageLabel: chunk.pageLabel, heading: chunk.heading },
-    displayLabel: chunk.pageLabel ? `Page ${chunk.pageLabel}` : chunk.heading ?? 'Current location',
+    displayLabel: chunk.pageLabel ? formatPageOrUnitLabel(chunk.pageLabel) : chunk.heading ?? 'Current location',
   };
 }
 

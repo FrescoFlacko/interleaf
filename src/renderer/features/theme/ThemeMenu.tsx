@@ -150,10 +150,10 @@ export function ThemeMenu({ appearance, disabled, onChoose, onAllThemes }: Theme
         title="Theme"
         disabled={disabled}
         onClick={() => { setOpen((value) => !value); }}
-        className="flex shrink-0 items-center gap-1 rounded-md p-1.5 text-text-secondary hover:bg-bg-surface hover:text-text-primary
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring sm:p-2"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-border-subtle bg-bg-surface/65 px-2.5 text-text-secondary transition-colors hover:border-border-strong/60 hover:bg-bg-surface hover:text-text-primary
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
       >
-        <ThemeSwatch palette={current} size={18} />
+        <ThemeSwatch palette={current} size={16} />
         <AppIcon name="menu-caret" size={12} />
       </button>
       {presence.present && (

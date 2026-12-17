@@ -332,7 +332,14 @@ export function AnnotationSelectionToolbar({ editing: reopened = null }: Annotat
             keepSelection: true,
           })
         : () => Promise.resolve({ ok: false, message: blocked, retryable: false }),
-      anchor: toolbarAnchor({ left, top }),
+      anchor: toolbarAnchor({
+        left,
+        top:
+          top < selection.clientRect.top &&
+          selection.clientRect.top + selection.clientRect.height + 210 <= bounds.top + bounds.height
+            ? selection.clientRect.top + selection.clientRect.height + 12
+            : top,
+      }),
       range: editing ? null : liveSelectionRange(document.querySelector('[data-reader-focus-target="true"]'), selection.selectedText),
     });
     setNoteOpen(true);
@@ -490,7 +497,11 @@ export function AnnotationSelectionToolbar({ editing: reopened = null }: Annotat
               if (noteOpen) noteHandleRef.current?.requestClose();
               else openNote();
             }}
-            className="px-2"
+            className={
+              noteOpen
+                ? 'px-2 bg-[color-mix(in_srgb,var(--note-quote-rail)_18%,transparent)] font-semibold text-text-primary hover:bg-[color-mix(in_srgb,var(--note-quote-rail)_24%,transparent)]'
+                : 'px-2'
+            }
           >
             Add note
           </Button>
@@ -518,7 +529,7 @@ export function AnnotationSelectionToolbar({ editing: reopened = null }: Annotat
             variant="ghost"
             size="chip"
             onClick={submitToAgent}
-            aria-label="Submit selected passage to agent"
+            aria-label="Submit to agent (selected passage)"
             className="px-2"
           >
             Submit to agent
@@ -530,9 +541,11 @@ export function AnnotationSelectionToolbar({ editing: reopened = null }: Annotat
             aria-label={noteOpen ? 'Close note' : 'Close selection toolbar'}
             title={noteOpen ? 'Close note (Esc)' : undefined}
             onClick={closeToolbar}
-            className="rounded px-1.5 py-1 text-text-secondary hover:bg-bg-surface shrink-0"
+            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-secondary transition-colors ${
+              noteOpen ? 'hover:bg-[var(--note-control-hover)] hover:text-text-primary' : 'hover:bg-bg-surface hover:text-text-primary'
+            }`}
           >
-            <AppIcon name="close" size={13} />
+            <AppIcon name="close" size={14} />
           </button>
         </div>
       </div>

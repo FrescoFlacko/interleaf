@@ -23,6 +23,21 @@ function documentIdentity(document: DocumentMetadata | null): string {
   return `${document.id}\u0000${document.fileHash}`;
 }
 
+/** Strips inline Markdown punctuation so search excerpts read as clean prose. */
+function cleanSearchExcerpt(raw: string): string {
+  return raw
+    .replace(/!\[([^\]]*)\]\([^)]*\)/gu, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/gu, '$1')
+    .replace(/`([^`]+)`/gu, '$1')
+    .replace(/\*\*([^*]+)\*\*/gu, '$1')
+    .replace(/__([^_]+)__/gu, '$1')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,;:!?]|$)/gu, '$1$2')
+    .replace(/^#{1,6}\s+/gmu, '')
+    .replace(/^>\s?/gmu, '')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
 export function SearchPanel() {
   const inputId = useId();
   const activeDocument = useReaderStore(selectActiveDocument);
@@ -167,13 +182,14 @@ export function SearchPanel() {
         <input
           id={inputId}
           type="search"
+          data-testid="document-search-input"
           value={query}
           maxLength={200}
           onChange={(event) => { setQuery(event.target.value); }}
           placeholder="Search passages…"
-          className="min-w-0 flex-1 rounded-md border border-border-subtle bg-bg-surface px-2.5 py-1.5 text-xs focus:border-accent focus:outline-hidden"
+          className="h-8 min-w-0 flex-1 rounded-lg border border-border-subtle bg-bg-surface px-2.5 text-xs text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/20"
         />
-        <button type="submit" disabled={!activeDocument || isSearching || query.trim().length === 0} className="rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-on-accent disabled:opacity-50">Search</button>
+        <button type="submit" disabled={!activeDocument || isSearching || query.trim().length === 0} className="h-8 shrink-0 rounded-lg bg-accent px-3 text-xs font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-50">Search</button>
       </form>
 
       <div className="mt-2 flex shrink-0 items-start justify-between gap-2 text-xs text-text-secondary">
@@ -183,34 +199,49 @@ export function SearchPanel() {
         )}
       </div>
 
-      <ol className="mt-3 flex-1 min-h-0 space-y-2 overflow-y-auto pr-0.5" aria-label="Search results">
-        {results.map((hit, index) => (
-          <li
-            key={hit.chunkId}
-            aria-posinset={index + 1}
-            aria-setsize={results.length}
-            className="rounded-lg border border-border-subtle bg-bg-surface p-3"
-          >
-            <p className="text-xs font-semibold text-text-primary">{hit.documentTitle}</p>
-            {hit.heading && (
-              <p className="mt-0.5 truncate text-xs text-text-secondary">
-                <SearchMatchText text={hit.heading} query={resultsQuery} testId="search-result-heading" />
-              </p>
-            )}
-            <p className="mt-2 text-xs leading-relaxed text-text-secondary">
-              <SearchMatchText text={hit.excerpt} query={resultsQuery} testId="search-result-excerpt" />
-            </p>
-            <button
-              type="button"
-              aria-label={`Jump to ${provenance(hit)} in ${hit.documentTitle}`}
-              onClick={() => { void jump(hit); }}
-              className="mt-2 inline-flex items-center gap-1 rounded-full border border-accent/40 px-2 py-0.5 text-xs font-medium text-accent hover:bg-accent/10"
+      <ol className="mt-3 flex-1 min-h-0 space-y-2.5 overflow-y-auto pr-0.5" aria-label="Search results">
+        {results.map((hit, index) => {
+          const cleanedExcerpt = cleanSearchExcerpt(hit.excerpt);
+          const headingText = hit.heading?.trim() ?? '';
+          const excerptDuplicatesHeading =
+            headingText.length > 0 &&
+            cleanedExcerpt.toLowerCase() === headingText.toLowerCase();
+          const showDocTitle = activeDocument?.id !== hit.documentId;
+          const locationText = provenance(hit);
+          return (
+            <li
+              key={hit.chunkId}
+              aria-posinset={index + 1}
+              aria-setsize={results.length}
+              className="rounded-lg border border-border-subtle bg-bg-surface/75 p-3 transition-colors hover:border-border-strong/60 hover:bg-bg-surface"
             >
-              {provenance(hit)}
-              <AppIcon name="forward" size={12} />
-            </button>
-          </li>
-        ))}
+              {showDocTitle && (
+                <p className="mb-0.5 truncate text-2xs font-medium text-text-secondary">{hit.documentTitle}</p>
+              )}
+              {headingText.length > 0 && (
+                <p className="truncate text-xs font-semibold text-text-primary">
+                  <SearchMatchText text={headingText} query={resultsQuery} testId="search-result-heading" />
+                </p>
+              )}
+              {!excerptDuplicatesHeading && (
+                <p className={`${headingText.length > 0 ? 'mt-1.5' : ''} text-xs leading-[1.55] text-text-secondary`}>
+                  <SearchMatchText text={cleanedExcerpt} query={resultsQuery} testId="search-result-excerpt" />
+                </p>
+              )}
+              <div className="mt-2.5 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  aria-label={`Jump to ${locationText} in ${hit.documentTitle}`}
+                  onClick={() => { void jump(hit); }}
+                  className="inline-flex min-h-7 items-center gap-1 rounded-full border border-accent/35 bg-bg-primary px-2.5 py-1 text-2xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent-muted"
+                >
+                  {locationText}
+                  <AppIcon name="forward" size={11} />
+                </button>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

@@ -75,7 +75,7 @@ test.describe('Settings 5a — real persisted controls', () => {
     await library.getByRole('button', { name: 'Advanced', exact: true }).click();
     await library.getByTestId('settings-advanced-debug-logging').check();
 
-    await library.getByRole('button', { name: 'Agent Sandboxing', exact: true }).click();
+    await library.getByRole('button', { name: 'Sandboxing', exact: true }).click();
     const mode = library.getByTestId('settings-agent-default-execution-mode');
     await expect(mode).toHaveAttribute('data-value', 'auto-isolated');
     await chooseListboxValue(mode, 'isolated-worktree');
@@ -105,7 +105,7 @@ test.describe('Settings 5a — real persisted controls', () => {
     await expect(reopened.getByTestId('settings-privacy-confirm-external-links')).toBeChecked();
     await reopened.getByRole('button', { name: 'Advanced', exact: true }).click();
     await expect(reopened.getByTestId('settings-advanced-debug-logging')).toBeChecked();
-    await reopened.getByRole('button', { name: 'Agent Sandboxing', exact: true }).click();
+    await reopened.getByRole('button', { name: 'Sandboxing', exact: true }).click();
     await expect(reopened.getByTestId('settings-agent-default-execution-mode')).toHaveAttribute('data-value', 'isolated-worktree');
     await reopened.getByRole('button', { name: 'Close settings' }).click();
 

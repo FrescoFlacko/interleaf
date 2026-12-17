@@ -7,7 +7,7 @@ import { useFileImport } from '../features/library/use-file-drop';
 import { useLibraryDestination } from '../features/library/use-library-destination';
 import { AppIcon, type AppIconName } from './AppIcon';
 
-export function LibrarySidebar() {
+export function LibrarySidebar({ inDrawer = false }: { readonly inDrawer?: boolean }) {
   const activeSection = useLibraryStore((s) => s.activeSection);
   const selectedFolderId = useLibraryStore((s) => s.selectedFolderId);
   const folderTree = useLibraryStore((s) => s.folderTree);
@@ -62,9 +62,11 @@ export function LibrarySidebar() {
       <div className="flex flex-col gap-6 p-4 overflow-y-auto">
         {/* Navigation items */}
         <nav aria-label="Library sections" className="flex flex-col gap-1">
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
-            Library
-          </h2>
+          {!inDrawer && (
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-secondary">
+              Library
+            </h2>
+          )}
           {navItems.map((item) => (
             <LibraryNavItem
               key={item.id}
@@ -96,7 +98,7 @@ export function LibrarySidebar() {
               onClick={() => {
                 setNewFolderModalOpen(true);
               }}
-              className="flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium text-text-secondary hover:bg-bg-surface hover:text-text-primary"
+              className="inline-flex min-h-6 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary"
             >
               <AppIcon name="add" size={13} className="shrink-0" />
               New

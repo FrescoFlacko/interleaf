@@ -57,17 +57,16 @@ export function ChatContextShelfSummary(props: ChatContextShelfSummaryProps) {
         ref={popover.triggerRef}
         type="button"
         data-testid="chat-context-summary"
-        aria-label={`Context, ${itemCountLabel(items.length)}: ${first.displayLabel}`}
-        title={first.displayLabel}
+        title={`${first.displayLabel} (${itemCountLabel(items.length)})`}
         aria-haspopup="dialog"
         aria-expanded={popover.open}
         aria-controls={popover.open ? POPOVER_ID : undefined}
         onClick={popover.toggle}
         className="chat-context-shelf-summary"
       >
-        <span aria-hidden="true" className="chat-context-shelf-kicker">Context</span>
-        <span aria-hidden="true" data-kind={first.kind} className="chat-context-shelf-label">{first.displayLabel}</span>
-        {more > 0 && <span aria-hidden="true" className="chat-context-shelf-count">+{String(more)}</span>}
+        <span className="chat-context-shelf-kicker">Context</span>{' '}
+        <span data-kind={first.kind} className="chat-context-shelf-label">{first.displayLabel}</span>
+        {more > 0 && <>{' '}<span className="chat-context-shelf-count">+{String(more)}</span></>}
         <AppIcon name="menu-caret" size={12} className="chat-context-shelf-caret" />
       </button>
       {presence.present && (

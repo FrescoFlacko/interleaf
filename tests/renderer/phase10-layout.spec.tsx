@@ -587,7 +587,7 @@ describe('Phase 10 layout contracts', () => {
     expect(useUiStore.getState().focusMode).toBe(true);
     await nextFrame();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Submit selected passage to agent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit to agent (selected passage)' }));
     expect(useUiStore.getState().focusMode).toBe(false);
 
     const task = await screen.findByTestId('agent-task-description');

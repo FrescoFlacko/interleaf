@@ -325,7 +325,8 @@ export function ReaderHeaderToolbar({ hidden }: { readonly hidden: boolean }) {
           all horizontal pressure instead. At <= 920px container width the text
           labels collapse to icon-only (aria-labels keep the full names). */}
       <div className="flex items-center justify-end gap-1.5 @max-[920px]:gap-1 shrink-0">
-        <div className="flex items-center gap-1 rounded-md border border-border-subtle bg-bg-surface p-0.5">
+        {!(activeDocument?.format === 'markdown' && pageCount <= 1) && (
+        <div className="flex items-center gap-0.5 rounded-md border border-border-subtle bg-bg-surface p-0.5">
           <button
             type="button"
             data-testid="prev-page-button"
@@ -334,7 +335,7 @@ export function ReaderHeaderToolbar({ hidden }: { readonly hidden: boolean }) {
             onClick={() => {
               void goToPage(currentPage - 1);
             }}
-            className="rounded-sm px-2 py-1 text-xs text-text-primary hover:bg-bg-primary disabled:opacity-40 @max-[920px]:px-1.5"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-xs text-text-primary hover:bg-bg-primary disabled:opacity-40"
           >
             <AppIcon name="previous-page" size={13} />
           </button>
@@ -351,7 +352,7 @@ export function ReaderHeaderToolbar({ hidden }: { readonly hidden: boolean }) {
                 setPageInput(e.target.value);
               }}
               onBlur={handlePageSubmit}
-              className="w-10 @max-[920px]:w-8 rounded border border-border-subtle bg-bg-primary px-1 py-0.5 text-center text-xs text-text-primary focus:border-accent focus:outline-hidden"
+              className="h-6 w-10 @max-[920px]:w-8 rounded border border-border-subtle bg-bg-primary px-1 text-center text-xs tabular-nums text-text-primary focus:border-accent focus:outline-hidden"
             />
             <span data-testid="total-pages" className="text-text-secondary text-2xs">
               / {pageCount}
@@ -366,11 +367,12 @@ export function ReaderHeaderToolbar({ hidden }: { readonly hidden: boolean }) {
             onClick={() => {
               void goToPage(currentPage + 1);
             }}
-            className="rounded-sm px-2 py-1 text-xs text-text-primary hover:bg-bg-primary disabled:opacity-40 @max-[920px]:px-1.5"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-xs text-text-primary hover:bg-bg-primary disabled:opacity-40"
           >
             <AppIcon name="next-page" size={13} />
           </button>
         </div>
+        )}
 
         <div className="relative">
           <button

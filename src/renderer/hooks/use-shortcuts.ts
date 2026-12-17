@@ -121,7 +121,28 @@ export function useShortcuts(): void {
       }
 
       // F11 is an application-level desktop command, not text editing; keep
-      // it deterministic even when focus happens to be in a form control.
+      // it deterministic even when focus happens to be in a form control or a
+      // passive text selection toolbar is open (dismissing the selection first
+      // unless an active note editor is open).
+      if (event.key === 'F11' && !meta && !event.altKey) {
+        const modalLayers = document.querySelectorAll(
+          '[role="dialog"]:not([data-testid="compact-drawer-left"]):not([data-testid="compact-drawer-right"]):not([hidden]), [role="alertdialog"]:not([hidden]), [role="menu"]:not([hidden]), [data-testid="annotation-selection-toolbar"][data-note-open="true"]:not([hidden])'
+        );
+        const hasBlockingModal = [...modalLayers].some((layer) => layer.closest('[data-phase="exiting"]') === null);
+        if (
+          !store.shortcutsOpen &&
+          !store.settingsOpen &&
+          store.compactActivePanel === null &&
+          !isLibraryModalOpen() &&
+          !hasBlockingModal
+        ) {
+          event.preventDefault();
+          window.getSelection()?.removeAllRanges();
+          useAnnotationStore.getState().setSelection(null, null);
+          store.toggleFocusMode(isReaderReady(useReaderStore.getState()));
+        }
+        return;
+      }
       if (
         store.shortcutsOpen ||
         store.settingsOpen ||
@@ -129,11 +150,6 @@ export function useShortcuts(): void {
         isLibraryModalOpen() ||
         hasOpenTopLayer()
       ) {
-        return;
-      }
-      if (event.key === 'F11' && !meta && !event.altKey) {
-        event.preventDefault();
-        store.toggleFocusMode(isReaderReady(useReaderStore.getState()));
         return;
       }
 

@@ -235,7 +235,7 @@ test.describe('chat composer with several page contexts attached', () => {
       await expect(trigger).toBeFocused();
     }
     const summary = chat.getByTestId('chat-context-summary');
-    await expect(summary).toHaveAccessibleName(new RegExp(`^Context, ${String(RANGES.length)} items: `, 'u'));
+    await expect(summary).toHaveAccessibleName(new RegExp(`^Context .* \\+${String(RANGES.length - 1)}$`, 'u'));
     await expect(summary.locator('.chat-context-shelf-count')).toHaveText(`+${String(RANGES.length - 1)}`);
     const ordinaryRegion = await visibleChatRegion();
     const ordinary = await measureComposerAlignment(ordinaryRegion);
@@ -288,7 +288,7 @@ test.describe('chat composer with several page contexts attached', () => {
     await app.window.getByLabel('End page for context').fill('62');
     await app.window.getByRole('button', { name: 'Add range' }).click();
     await expect(trigger).toBeFocused();
-    await expect(chat.getByTestId('chat-context-summary')).toHaveAccessibleName('Context, 1 item: Pages 56–62');
+    await expect(chat.getByTestId('chat-context-summary')).toHaveAccessibleName('Context Pages 56–62');
 
     // 1. Ordinary width: Send is pinned to the right content edge
     const ordinaryRegion = await visibleChatRegion();

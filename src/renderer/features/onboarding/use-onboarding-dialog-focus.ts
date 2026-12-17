@@ -29,6 +29,7 @@ export function useOnboardingDialogFocus(
   const named = findOpenerElement(openerId);
   const dialogRef = useDialogFocus(open, onClose, {
     returnTargetRef: openerRef,
+    initialFocus: 'dialog',
     // A named opener wins over "whatever had focus", so a rerun started from a
     // Settings row returns there even if focus moved before the commit.
     ...(named === null ? {} : { returnTarget: named }),

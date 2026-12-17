@@ -109,7 +109,7 @@ export function LibraryHeaderControls(): ReactElement {
               setSearchQuery(e.target.value);
             }}
             placeholder="Search"
-            className="w-full text-ellipsis rounded-md border border-border-subtle bg-bg-surface py-1.5 pr-2 pl-7 text-xs text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-hidden @max-[5.75rem]:placeholder:text-transparent"
+            className="h-8 w-full text-ellipsis rounded-lg border border-border-strong/55 bg-bg-primary pr-2.5 pl-7 text-xs text-text-primary placeholder:text-text-secondary transition-colors hover:border-border-strong focus:border-accent focus:outline-hidden @max-[5.75rem]:placeholder:text-transparent"
           />
         </div>
 
@@ -133,7 +133,7 @@ export function LibraryHeaderControls(): ReactElement {
           wrapperClassName="shrink-0"
         />
 
-        <div className="flex shrink-0 rounded-md border border-border-subtle bg-bg-surface p-0.5">
+        <div className="flex h-8 shrink-0 items-center rounded-lg border border-border-strong/55 bg-bg-surface p-0.5">
           <ViewToggle mode="grid" active={viewMode === 'grid'} onSelect={setViewMode} />
           <ViewToggle mode="list" active={viewMode === 'list'} onSelect={setViewMode} />
         </div>

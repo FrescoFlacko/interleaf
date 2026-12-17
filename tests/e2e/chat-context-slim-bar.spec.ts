@@ -128,7 +128,7 @@ test.describe('Defect 14: chat context slim bar and Pages popover', () => {
     await app.window.getByLabel('End page for context').fill('4');
     await app.window.getByLabel('End page for context').press('Enter');
     await expect(pagesTrigger).toBeFocused();
-    await expect(summary).toHaveAccessibleName('Context, 1 item: Pages 2–4');
+    await expect(summary).toHaveAccessibleName('Context Pages 2–4');
 
     let sessions = await app.window.evaluate(async (documentId) => window.interleafAPI.chat.listSessions(documentId), fixtureDocument!.id);
     const session = sessions[0];
@@ -185,7 +185,7 @@ test.describe('Defect 14: chat context slim bar and Pages popover', () => {
     await popover.getByRole('button', { name: 'Entire document' }).click();
     await expect(popover).toHaveCount(0);
     await expect(pagesTrigger).toBeFocused();
-    await expect(summary).toHaveAccessibleName('Context, 2 items: Entire document');
+    await expect(summary).toHaveAccessibleName('Context Entire document +1');
     await summary.click();
     const manage = app.window.getByTestId('chat-context-manage');
     await expect(manage.getByText('Entire document', { exact: true })).toHaveCount(1);
@@ -229,7 +229,7 @@ test.describe('Defect 14: chat context slim bar and Pages popover', () => {
     }
     // One line names the first item and counts the rest; the list opens on demand.
     const narrowSummary = narrowContextBar.getByTestId('chat-context-summary');
-    await expect(narrowSummary).toHaveAccessibleName('Context, 22 items: Entire document');
+    await expect(narrowSummary).toHaveAccessibleName('Context Entire document +21');
     await expect(narrowSummary.locator('.chat-context-shelf-count')).toHaveText('+21');
     await narrowSummary.click();
     const narrowList = app.window.getByTestId('chat-context-list');
@@ -372,7 +372,7 @@ test.describe('Defect 14: chat context slim bar and Pages popover', () => {
     }
     await app.window.getByRole('tab', { name: 'Chat' }).click();
     const restartedChat = app.window.getByRole('region', { name: 'AI research chat' });
-    await expect(restartedChat.getByTestId('chat-context-summary')).toHaveAccessibleName(/^Context, \d+ items: Entire document$/u);
+    await expect(restartedChat.getByTestId('chat-context-summary')).toHaveAccessibleName(/^Context Entire document \+\d+$/u);
     contextItems = await app.window.evaluate(async (sessionId) => window.interleafAPI.chat.listContext(sessionId), session!.id);
     expect(contextItems.some((item) => item.kind === 'entire_document')).toBe(true);
   });

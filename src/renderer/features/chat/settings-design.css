@@ -15,6 +15,7 @@
 .settings-content {
   scrollbar-gutter: stable;
   padding-right: 4px;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent 100%);
 }
 
 /* Below `md` the rail is one scrolling row: its trailing edge fades so the

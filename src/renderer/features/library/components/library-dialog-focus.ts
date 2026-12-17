@@ -12,6 +12,7 @@ export type DialogFocusOptions = {
   readonly returnTarget?: HTMLElement | null | undefined;
   readonly returnTargetRef?: RefObject<HTMLElement | null>;
   readonly suppressReturnRef?: RefObject<boolean>;
+  readonly initialFocus?: 'first-focusable' | 'dialog';
 };
 
 export function useDialogFocus(open: boolean, onClose: () => void, options?: DialogFocusOptions) {
@@ -19,6 +20,7 @@ export function useDialogFocus(open: boolean, onClose: () => void, options?: Dia
   const internalReturnTargetRef = useRef<HTMLElement | null>(null);
   const returnTargetRef = options?.returnTargetRef ?? internalReturnTargetRef;
   const suppressReturnRef = options?.suppressReturnRef;
+  const initialFocusMode = options?.initialFocus;
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   // Capture before React applies an input's autoFocus during the commit.
@@ -42,7 +44,9 @@ export function useDialogFocus(open: boolean, onClose: () => void, options?: Dia
       // must keep it rather than being yanked back to the top of the dialog.
       const active = document.activeElement;
       if (active instanceof HTMLElement && dialog.contains(active)) return;
-      const target = dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog;
+      const target = initialFocusMode === 'dialog'
+        ? dialog
+        : (dialog.querySelector<HTMLElement>(FOCUSABLE) ?? dialog);
       target.focus();
     });
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -84,7 +88,7 @@ export function useDialogFocus(open: boolean, onClose: () => void, options?: Dia
         if (returnTarget?.isConnected) returnTarget.focus();
       });
     };
-  }, [open, returnTargetRef, suppressReturnRef]);
+  }, [initialFocusMode, open, returnTargetRef, suppressReturnRef]);
 
   return dialogRef;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AIProviderId, AIProviderStatus, ChatMessage, ChatSession, ReasoningEffort } from '@shared/types/ai';
 import type { AppSettings } from '@shared/schemas/settings';
+import { AppIcon } from '../../components/AppIcon';
 import { LoadingShimmerText } from '../../components/LoadingShimmer';
 import { useAnnotationStore } from '../../stores/use-annotation-store';
 import { useChatStore, actionableProviders, isProviderActionable } from '../../stores/use-chat-store';
@@ -268,9 +269,14 @@ export function ChatPanel() {
 
   if (!activeDocument) {
     return (
-      <div className="p-4 text-sm text-text-secondary">
-        <h2 className="font-semibold text-text-primary">Chat</h2>
-        <p className="mt-2 leading-relaxed">Open a document to start a grounded research conversation.</p>
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-bg-surface text-text-secondary">
+          <AppIcon name="chat-thread" size={20} />
+        </div>
+        <h2 className="mt-3 text-sm font-semibold text-text-primary">Chat</h2>
+        <p className="mt-1.5 max-w-[220px] text-xs leading-relaxed text-text-secondary">
+          Open a document to start a grounded research conversation.
+        </p>
       </div>
     );
   }
@@ -416,6 +422,7 @@ export function ChatPanel() {
         <>
           <ChatHeader
             conversationTitle={activeSession?.title ?? null}
+            showBackButton={activeSession !== null || state.sessions.length > 0 || state.isLoading}
             isArchived={activeSession?.isArchived ?? false}
             canCreateSession={availability.canCreateSession}
             backButtonRef={backButtonRef}

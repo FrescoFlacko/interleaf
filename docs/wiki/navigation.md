@@ -140,7 +140,7 @@ Handy shortcuts: `⌘ Shift + A` / `Ctrl + Shift + A` toggles the panel,
 
 ## Settings
 
-Open Settings from the header. The navigation rail on the left has ten entries:
+Open Settings from the header. The navigation rail on the left organizes ten entries into three groups (**Reading**, **AI & Agents**, and **System**):
 
 | Entry | What lives there |
 | --- | --- |
@@ -150,12 +150,12 @@ Open Settings from the header. The navigation rail on the left has ten entries:
 | **Library** | Default view and default sort order. |
 | **AI Providers** | Connect and configure every AI provider, and edit the built-in agent profile that belongs to each one. See [AI providers](ai-providers.md). |
 | **Custom Profiles** | Define your own agent command-line profiles. |
-| **Agent Working Directories** | Save folders the agent is allowed to work in, and assign a default folder per profile. |
-| **Agent Sandboxing** | *Default execution mode* for new agent runs. |
+| **Working Directories** | Save folders the agent is allowed to work in, and assign a default folder per profile. |
+| **Sandboxing** | *Default execution mode* for new agent runs. |
 | **Privacy** | *Confirm before opening external links*. |
-| **Advanced** | *Record diagnostic debug logging*. |
+| **Advanced** | *Record diagnostic debug logging* and **Export Debug Log**. |
 
-At the bottom of the dialog: **Export Debug Log** and **Done**.
+At the bottom of the dialog: **Done**.
 
 Built-in agent profiles do not have their own rail entry — each one is edited
 inside the **AI Providers** row for the provider that runs it, so there is

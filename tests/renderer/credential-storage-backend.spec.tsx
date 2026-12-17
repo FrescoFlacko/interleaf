@@ -75,7 +75,7 @@ describe('credential storage backend in Settings', () => {
     const notice = screen.getByTestId('openrouter-storage-unavailable');
     expect(notice.textContent).toMatch(/Credential storage is unavailable/u);
     expect(notice.textContent).toMatch(/gnome-keyring/u);
-    expect(notice.textContent).toMatch(/pacman -S gnome-keyring libsecret/u);
+    expect(notice.textContent).toMatch(/gnome-keyring or KWallet/u);
 
     const input = screen.getByTestId('openrouter-key-input');
     expect(input).toBeDisabled();
