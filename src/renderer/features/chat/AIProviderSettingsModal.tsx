@@ -156,7 +156,7 @@ export function AIProviderSettingsModal({
     <div
       data-testid="settings-dialog-scrim"
       {...phaseAttributes(presence.phase)}
-      className="ui-dialog-scrim fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="ui-dialog-scrim fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
     >
       <div
         ref={dialogRef}
@@ -186,17 +186,36 @@ export function AIProviderSettingsModal({
         </div>
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1 py-1 md:flex-row md:gap-5 md:py-3">
-          <nav ref={railRef} aria-label="Settings sections" className="settings-rail mb-3 flex max-h-6 w-full min-w-0 shrink-0 gap-1 overflow-x-auto border-b border-border-subtle pb-1 md:mb-0 md:max-h-none md:w-40 md:flex-col md:space-y-1 md:overflow-y-auto md:overflow-x-hidden md:border-b-0 md:border-r md:pb-0 md:pr-3">
-            {SETTINGS_RAIL.map((entry) => (
-              <button key={entry.id} type="button" data-testid={`settings-rail-${entry.id}`} disabled={!settingsReady} aria-pressed={isSettingsRailEntryActive(entry, activeSection)} onClick={() => { handleSectionChange(entry.section); }} className="w-auto shrink-0 rounded-md px-2.5 py-0 text-left text-xs text-text-secondary hover:bg-bg-surface hover:text-text-primary aria-pressed:bg-accent-muted aria-pressed:font-semibold aria-pressed:text-text-primary disabled:opacity-50 md:w-full md:py-2">{entry.label}</button>
-            ))}
+          <nav ref={railRef} aria-label="Settings sections" className="settings-rail mb-3 flex max-h-7 w-full min-w-0 shrink-0 gap-1 overflow-x-auto border-b border-border-subtle pb-1 md:mb-0 md:max-h-none md:w-44 md:flex-col md:overflow-y-auto md:overflow-x-hidden md:border-b-0 md:border-r md:pb-2 md:pr-3">
+            {SETTINGS_RAIL.map((entry, index) => {
+              const showGroupHeader = index === 0 || SETTINGS_RAIL[index - 1]?.group !== entry.group;
+              return (
+                <div key={entry.id} className="contents md:block">
+                  {showGroupHeader && (
+                    <p className={`hidden px-2.5 text-2xs font-semibold uppercase tracking-[0.08em] text-text-secondary md:block ${index === 0 ? 'pb-1 pt-0.5' : 'pb-1 pt-3.5'}`}>
+                      {entry.group}
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    data-testid={`settings-rail-${entry.id}`}
+                    disabled={!settingsReady}
+                    aria-pressed={isSettingsRailEntryActive(entry, activeSection)}
+                    onClick={() => { handleSectionChange(entry.section); }}
+                    className="w-auto shrink-0 whitespace-nowrap rounded-lg px-2.5 py-0.5 text-left text-xs font-medium text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary aria-pressed:bg-accent-muted aria-pressed:font-semibold aria-pressed:text-text-primary disabled:opacity-50 md:mb-0.5 md:w-full md:py-1.5"
+                  >
+                    {entry.label}
+                  </button>
+                </div>
+              );
+            })}
           </nav>
-          <div data-testid="settings-content" className="settings-content min-h-0 min-w-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto">
+          <div data-testid="settings-content" className="settings-content min-h-0 min-w-0 flex-1 space-y-6 overflow-x-hidden overflow-y-auto pb-6">
           {loadState === 'loading' && <p data-testid="settings-loading" role="status" aria-live="polite" aria-busy="true" className="rounded-md border border-border-subtle bg-bg-surface p-3 text-xs text-text-secondary">Loading settings…</p>}
           {loadState === 'error' && <div data-testid="settings-load-error" role="alert" className="mb-2 rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger"><p>{feedback.error ?? 'Settings could not be loaded.'}</p><button type="button" onClick={() => { void settingsLoad.load(); }} className="mt-2 rounded border border-danger/40 px-2 py-1 font-medium hover:bg-danger/10">Retry loading settings</button></div>}
           <fieldset disabled={!settingsReady} className="contents">
 
-          {activeSection !== 'ai' && <SettingsSectionPanel section={activeSection} settings={settings} availableProfiles={agentResources.profiles} workingDirectories={agentResources.workingDirectories} onChange={handleSettingsChange} />}
+          {activeSection !== 'ai' && <SettingsSectionPanel section={activeSection} settings={settings} availableProfiles={agentResources.profiles} workingDirectories={agentResources.workingDirectories} onChange={handleSettingsChange} onExportDebugLog={() => { void debugLog.exportLog(); }} exportingDebugLog={debugLog.exporting || loadState === 'loading'} />}
           {activeSection === 'ai' && (
             <>
               <AIProvidersSection
@@ -238,20 +257,7 @@ export function AIProviderSettingsModal({
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-2 md:pt-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              data-testid="export-debug-log-button"
-              onClick={() => { void debugLog.exportLog(); }}
-              disabled={debugLog.exporting || loadState === 'loading'}
-              aria-describedby="debug-log-export-help"
-            >
-              {debugLog.exporting ? 'Exporting…' : 'Export Debug Log'}
-            </Button>
-            <span id="debug-log-export-help" className="sr-only">Opens a native Save dialog and exports sanitized bounded application diagnostics.</span>
-          </div>
+        <div className="flex min-w-0 flex-wrap items-center justify-end gap-3 border-t border-border-subtle pt-2 md:pt-3">
           {/* One feedback line beside Done: it never pushes the section content,
               so a save (or a theme cross-fade) cannot shift what is being read. */}
           <div data-testid="settings-feedback" className="flex min-w-0 flex-1 justify-end">

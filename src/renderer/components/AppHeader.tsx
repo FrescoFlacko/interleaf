@@ -88,7 +88,11 @@ export function AppHeader({ compact }: { readonly compact: boolean }) {
           aria-expanded={isLeftActive}
           aria-controls={compact ? 'compact-drawer-left' : 'library-sidebar'}
           title="Toggle Library sidebar"
-          className="rounded-md p-1.5 sm:p-2 text-text-secondary hover:bg-bg-surface hover:text-text-primary shrink-0"
+          className={`rounded-lg p-1.5 sm:p-2 transition-colors shrink-0 ${
+            isLeftActive
+              ? 'bg-bg-surface text-text-primary'
+              : 'text-text-secondary hover:bg-bg-surface hover:text-text-primary'
+          }`}
         >
           <PanelLeftIcon />
         </button>
@@ -102,7 +106,11 @@ export function AppHeader({ compact }: { readonly compact: boolean }) {
           aria-expanded={isRightActive}
           aria-controls={compact ? 'compact-drawer-right' : 'companion-panel'}
           title="Toggle companion panel"
-          className="rounded-md p-1.5 sm:p-2 text-text-secondary hover:bg-bg-surface hover:text-text-primary shrink-0"
+          className={`rounded-lg p-1.5 sm:p-2 transition-colors shrink-0 ${
+            isRightActive
+              ? 'bg-bg-surface text-text-primary'
+              : 'text-text-secondary hover:bg-bg-surface hover:text-text-primary'
+          }`}
         >
           <PanelRightIcon />
         </button>
@@ -115,16 +123,11 @@ export function AppHeader({ compact }: { readonly compact: boolean }) {
             corner ratio that reads correctly at this size. */}
         <span
           data-testid="app-header-logo"
-          className="ml-1 sm:ml-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-black/5"
+          className="ml-1 sm:ml-2 flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-lg"
         >
           <img src={interleafLogo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
         </span>
-        {/* The product name is a size larger than the tagline, so the header's
-            `items-center` row would centre two line boxes of different heights
-            and paint the name's glyphs lower than the tagline's. Their own row
-            aligns on the shared text baseline instead, which is what makes the
-            two words sit on one visual line. */}
-        <span className="ml-1.5 flex items-baseline gap-1 sm:gap-2 min-w-0">
+        <span className="ml-1.5 flex items-baseline gap-1.5 min-w-0">
           <span
             data-testid="app-header-name"
             className="text-base sm:text-lg font-semibold tracking-tight shrink-0"
@@ -133,7 +136,7 @@ export function AppHeader({ compact }: { readonly compact: boolean }) {
           </span>
           <span
             data-testid="app-header-tagline"
-            className="hidden min-[680px]:inline text-base text-text-secondary truncate"
+            className="sr-only"
           >
             {APP_TAGLINE}
           </span>

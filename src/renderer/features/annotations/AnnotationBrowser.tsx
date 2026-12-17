@@ -145,9 +145,9 @@ function keepRowOrder(current: readonly Annotation[], fetched: readonly Annotati
 }
 
 const CHIP_BASE =
-  'flex shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs leading-none focus:outline-none focus:ring-2 focus:ring-focus-ring';
-const CHIP_ACTIVE = 'bg-text-primary font-medium text-bg-primary';
-const CHIP_IDLE = 'border border-border-subtle text-text-secondary hover:text-text-primary';
+  'inline-flex min-h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs leading-none transition-colors focus:outline-none focus:ring-2 focus:ring-focus-ring';
+const CHIP_ACTIVE = 'border border-accent/40 bg-accent-muted font-semibold text-text-primary';
+const CHIP_IDLE = 'border border-border-subtle bg-bg-primary text-text-secondary hover:border-border-strong/60 hover:text-text-primary';
 const ACTION_PRIMARY =
   'rounded text-xs font-medium leading-none text-accent hover:underline focus:outline-none focus:ring-2 focus:ring-focus-ring';
 const ACTION_SECONDARY =
@@ -320,7 +320,17 @@ export function AnnotationBrowser() {
   };
 
   if (!activeDocument) {
-    return <p className="p-4 text-sm text-text-secondary">Open a document to browse its annotations.</p>;
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-bg-surface text-text-secondary">
+          <AppIcon name="bookmark" size={20} />
+        </div>
+        <h2 className="mt-3 text-sm font-semibold text-text-primary">Annotations</h2>
+        <p className="mt-1.5 max-w-[220px] text-xs leading-relaxed text-text-secondary">
+          Open a document to highlight passages, take notes, and add bookmarks.
+        </p>
+      </div>
+    );
   }
 
   const chipCount = (chip: TypeFilter): string => {
@@ -343,24 +353,34 @@ export function AnnotationBrowser() {
       className="flex h-full min-h-0 flex-1 flex-col overflow-hidden"
     >
       <div className="flex shrink-0 flex-col gap-3 px-4 pb-3 pt-4">
-        <div className="flex items-baseline gap-2">
-          <h2
-            id="annotations-heading"
-            className="mr-auto text-lg font-semibold leading-tight tracking-[-0.015em] text-text-primary"
-          >
-            Annotations
-          </h2>
-          <p
-            data-testid="annotation-count-label"
-            title={activeDocument.title}
-            className="min-w-0 truncate text-2xs leading-none text-text-secondary"
-          >
-            {String(total)} in this document
-          </p>
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h2
+              id="annotations-heading"
+              className="text-base font-semibold leading-tight tracking-[-0.015em] text-text-primary"
+            >
+              Annotations
+            </h2>
+            <p
+              data-testid="annotation-count-label"
+              title={activeDocument.title}
+              className="mt-0.5 text-2xs leading-none text-text-secondary tabular-nums"
+            >
+              {String(total)} in this document
+            </p>
+          </div>
+          <Select
+            variant="inline"
+            id="annotation-sort"
+            aria-label="Sort annotations"
+            value={sort}
+            options={ANNOTATION_SORT_OPTIONS}
+            onValueChange={setSort}
+          />
         </div>
 
-        <div className="flex items-center gap-2 rounded-md bg-bg-surface px-3 py-2 focus-within:ring-2 focus-within:ring-focus-ring">
-          <AppIcon name="search" size={13} className="shrink-0 text-text-secondary" />
+        <div className="flex h-8 items-center gap-2 rounded-lg border border-border-subtle bg-bg-surface px-2.5 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
+          <AppIcon name="search" size={14} className="shrink-0 text-text-secondary" />
           <label htmlFor="annotation-search" className="sr-only">Search annotations</label>
           <input
             id="annotation-search"
@@ -369,7 +389,7 @@ export function AnnotationBrowser() {
             maxLength={200}
             onChange={(event) => { setQuery(event.target.value); }}
             placeholder="Quote, note, label…"
-            className="min-w-0 flex-1 bg-transparent text-sm leading-none text-text-primary placeholder:text-text-secondary focus:outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-xs text-text-primary placeholder:text-text-secondary focus:outline-none"
           />
         </div>
 
@@ -386,18 +406,9 @@ export function AnnotationBrowser() {
                 <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: chip.swatch }} />
               )}
               {chip.label}
-              {chipCount(chip.id) && <span className="tabular-nums">{chipCount(chip.id)}</span>}
+              {chipCount(chip.id) && <span className="tabular-nums opacity-80">{chipCount(chip.id)}</span>}
             </button>
           ))}
-          <Select
-            variant="inline"
-            id="annotation-sort"
-            aria-label="Sort annotations"
-            value={sort}
-            options={ANNOTATION_SORT_OPTIONS}
-            onValueChange={setSort}
-            wrapperClassName="ml-auto"
-          />
         </div>
       </div>
 

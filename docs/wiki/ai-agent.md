@@ -391,7 +391,7 @@ Follow-up prompts are remembered for this run and this window only — press
 
 ## Managing working directories
 
-**Settings ▸ Agent Working Directories** (or **Manage directories** in the
+**Settings ▸ Working Directories** (or **Manage directories** in the
 panel) holds three things:
 
 1. **Default Agent Workspace** — *Automatically selected in the Agent Task

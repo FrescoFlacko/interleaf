@@ -21,9 +21,9 @@ function ImportDropzoneWebAction({
       type="button"
       data-testid="dropzone-import-web-button"
       onClick={onImportFromWeb}
-      className="flex items-center gap-1.5 text-xs text-text-secondary hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent rounded-sm px-1 py-0.5"
+      className="inline-flex min-h-7 items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:bg-bg-surface hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
     >
-      <AppIcon name="import-from-web" size={13} />
+      <AppIcon name="import-from-web" size={14} />
       <span>or import from web URL</span>
     </button>
   );
@@ -79,10 +79,10 @@ export function ImportDropzone({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`relative flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
+      className={`relative mx-auto flex w-full max-w-xl flex-col items-center justify-center rounded-2xl border border-dashed px-8 py-12 text-center transition-colors ${
         isDragOver
           ? 'border-accent bg-accent/5'
-          : 'border-border-subtle bg-bg-surface/50 hover:border-border-strong hover:bg-bg-surface'
+          : 'border-border-strong/50 bg-bg-primary/80 hover:border-border-strong hover:bg-bg-primary'
       }`}
     >
       <div className="flex max-w-md flex-col items-center gap-3">
@@ -120,9 +120,19 @@ export function ImportDropzone({
         </div>
         <ImportDropzoneWebAction onImportFromWeb={onImportFromWeb} />
 
-        <div className="mt-2 flex items-center gap-3 rounded-md border border-border-subtle bg-bg-primary px-3 py-1.5 text-xs text-text-secondary">
-          <span className="font-medium text-text-primary">Storage mode:</span>
-          <label className="flex items-center gap-1.5 cursor-pointer">
+        <div
+          role="radiogroup"
+          aria-label="Storage mode"
+          className="mt-3 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-bg-surface/75 p-1 text-xs text-text-secondary"
+        >
+          <span className="px-2 text-2xs font-medium text-text-secondary">Storage:</span>
+          <label
+            className={`inline-flex min-h-7 cursor-pointer items-center rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-within:ring-2 focus-within:ring-focus-ring ${
+              storageMode === 'managed'
+                ? 'bg-bg-primary text-text-primary shadow-2xs ring-1 ring-border-subtle'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
             <input
               type="radio"
               name="storageMode"
@@ -131,10 +141,17 @@ export function ImportDropzone({
               onChange={() => {
                 setStorageMode('managed');
               }}
+              className="sr-only"
             />
-            <span>Managed Copy (Default)</span>
+            <span>Managed Copy</span>
           </label>
-          <label className="flex items-center gap-1.5 cursor-pointer">
+          <label
+            className={`inline-flex min-h-7 cursor-pointer items-center rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-within:ring-2 focus-within:ring-focus-ring ${
+              storageMode === 'link'
+                ? 'bg-bg-primary text-text-primary shadow-2xs ring-1 ring-border-subtle'
+                : 'text-text-secondary hover:text-text-primary'
+            }`}
+          >
             <input
               type="radio"
               name="storageMode"
@@ -143,6 +160,7 @@ export function ImportDropzone({
               onChange={() => {
                 setStorageMode('link');
               }}
+              className="sr-only"
             />
             <span>Link in Place</span>
           </label>

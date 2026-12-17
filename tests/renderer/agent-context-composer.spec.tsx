@@ -405,7 +405,7 @@ describe('AgentComposer - Agent UX Batch Requirements', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('agent-working-directory')).toHaveTextContent('No folder selected');
-        expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Not selected');
+        expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Choose the project folder');
       });
       // Folder guidance for the reader, not IPC implementation detail.
       expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Choose the project folder the agent should work in.');
@@ -431,7 +431,7 @@ describe('AgentComposer - Agent UX Batch Requirements', () => {
 
       expect(screen.getByTestId('agent-working-directory')).toHaveTextContent('Interleaf Monorepo');
       expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Default workspace');
-      expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Agent runs start in this folder.');
+      expect(screen.getByTestId('agent-working-directory-source')).toHaveTextContent('Runs start in this folder.');
 
       const chooseButton = screen.getByRole('button', { name: 'Choose…' });
       fireEvent.click(chooseButton);

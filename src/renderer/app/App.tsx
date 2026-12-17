@@ -80,6 +80,21 @@ export function App() {
     return () => { window.removeEventListener('resize', updatePresentation); };
   }, []);
 
+  // On compact laptop widths (920–1160px) with a document open and both
+  // sidebars visible, yield the Library rail to give the reader full measure.
+  useEffect(() => {
+    if (!readerReady || compactPresentation) return;
+    const yieldLibraryOnNarrowLaptop = (): void => {
+      const ui = useUiStore.getState();
+      if (window.innerWidth >= 920 && window.innerWidth < 1160 && ui.leftOpen && ui.rightOpen && !ui.focusMode) {
+        ui.toggleLeft();
+      }
+    };
+    yieldLibraryOnNarrowLaptop();
+    window.addEventListener('resize', yieldLibraryOnNarrowLaptop);
+    return () => { window.removeEventListener('resize', yieldLibraryOnNarrowLaptop); };
+  }, [readerReady, compactPresentation]);
+
   // Leaving the compact presentation while a drawer is open closes it
   // synchronously: its header toggle is still a valid focus target at that
   // moment (pre-paint), focus never falls to <body>, and shrinking the window
@@ -235,7 +250,7 @@ export function App() {
               switchLabel="Switch to companion panel"
               switchTestId="switch-to-companion-button"
             >
-              <LibrarySidebar />
+              <LibrarySidebar inDrawer />
             </CompactDrawer>
           )}
           {rightDrawerPresence.present && (

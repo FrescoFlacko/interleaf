@@ -39,14 +39,14 @@ export function FolderTreeItem({
       <div
         data-testid={`folder-drop-target-${node.id}`}
         {...dropProps}
-        className={`group flex items-center justify-between rounded-md px-2 py-1.5 text-base transition-colors ${
+        className={`group relative flex min-h-8 items-center justify-between rounded-md py-1 pr-2 text-sm transition-colors ${
           isSelected
             ? 'bg-bg-surface font-semibold text-text-primary'
             : 'text-text-secondary hover:bg-bg-surface hover:text-text-primary'
         } ${dropClass}`}
-        style={{ paddingLeft: `${String(depth * 12 + 8)}px` }}
+        style={{ paddingLeft: `${String(depth * 14 + 4)}px` }}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+        <div className="flex min-w-0 flex-1 items-center gap-1">
           {hasChildren ? (
             <button
               type="button"
@@ -57,12 +57,12 @@ export function FolderTreeItem({
                 e.stopPropagation();
                 setExpanded(!expanded);
               }}
-              className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-text-secondary hover:text-text-primary"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-text-secondary hover:text-text-primary"
             >
               <AppIcon name={expanded ? 'disclosure-expanded' : 'disclosure-collapsed'} size={12} />
             </button>
           ) : (
-            <span className="h-4 w-4 shrink-0" />
+            <span className="h-6 w-4 shrink-0" />
           )}
 
           <button
@@ -72,60 +72,60 @@ export function FolderTreeItem({
             onClick={() => {
               onSelect(node.id);
             }}
-            className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-left focus:outline-hidden focus-visible:ring-1 focus-visible:ring-accent rounded-sm"
+            className="flex min-h-6 min-w-0 flex-1 items-center gap-2 truncate rounded-sm text-left focus:outline-hidden focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <AppIcon name="folder" size={15} className="shrink-0" />
             <span className="truncate">{node.name}</span>
           </button>
         </div>
-        <div className="flex items-center gap-1">
-          {node.documentCount > 0 && (
-            <span
-              data-testid={`folder-count-${node.id}`}
-              className="rounded-full bg-border-subtle px-1.5 py-0.2 text-xs text-text-secondary group-hover:hidden group-focus-within:hidden"
-            >
-              {node.documentCount}
-            </span>
-          )}
 
-          <div className="flex items-center gap-0.5 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto">
-            <button
-              type="button"
-              title="New Subfolder"
-              aria-label={`Add subfolder to ${node.name}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onNewSubfolder(node.id);
-              }}
-              className="rounded-sm p-0.5 text-text-secondary hover:bg-border-subtle hover:text-text-primary"
-            >
-              <AppIcon name="folder-add" size={13} />
-            </button>
-            <button
-              type="button"
-              title="Rename Folder"
-              aria-label={`Rename ${node.name}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onRename(node);
-              }}
-              className="rounded-sm p-0.5 text-text-secondary hover:bg-border-subtle hover:text-text-primary"
-            >
-              <AppIcon name="rename" size={13} />
-            </button>
-            <button
-              type="button"
-              title="Delete Folder"
-              aria-label={`Delete ${node.name}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete(node);
-              }}
-              className="rounded-sm p-0.5 text-danger hover:bg-border-subtle"
-            >
-              <AppIcon name="delete" size={13} />
-            </button>
-          </div>
+        {node.documentCount > 0 && (
+          <span
+            data-testid={`folder-count-${node.id}`}
+            className="ml-1.5 shrink-0 rounded-full bg-border-subtle/80 px-1.5 py-0.5 text-2xs tabular-nums text-text-secondary group-hover:opacity-0 group-focus-within:opacity-0"
+          >
+            {node.documentCount}
+          </span>
+        )}
+
+        {/* Overlay actions only take space on hover/focus so folder names keep full sidebar width at rest. */}
+        <div className="pointer-events-none absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5 rounded-md bg-bg-surface pl-1.5 opacity-0 shadow-[-8px_0_10px_var(--bg-surface)] transition-opacity group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+          <button
+            type="button"
+            title="New Subfolder"
+            aria-label={`Add subfolder to ${node.name}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onNewSubfolder(node.id);
+            }}
+            className="flex h-6 w-6 items-center justify-center rounded-sm text-text-secondary hover:bg-border-subtle hover:text-text-primary"
+          >
+            <AppIcon name="folder-add" size={13} />
+          </button>
+          <button
+            type="button"
+            title="Rename Folder"
+            aria-label={`Rename ${node.name}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onRename(node);
+            }}
+            className="flex h-6 w-6 items-center justify-center rounded-sm text-text-secondary hover:bg-border-subtle hover:text-text-primary"
+          >
+            <AppIcon name="rename" size={13} />
+          </button>
+          <button
+            type="button"
+            title="Delete Folder"
+            aria-label={`Delete ${node.name}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(node);
+            }}
+            className="flex h-6 w-6 items-center justify-center rounded-sm text-danger hover:bg-border-subtle"
+          >
+            <AppIcon name="delete" size={13} />
+          </button>
         </div>
       </div>
 

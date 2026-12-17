@@ -1,62 +1,100 @@
-import { useEffect, useRef } from "react";
-import type { KeyboardEvent, MouseEvent, RefObject } from "react";
-import { ACTIVE_SHORTCUTS } from "@shared/constants/shortcuts";
-import { useUiStore } from "../stores/use-ui-store";
-import { phaseAttributes, useModalPresence } from "./ui/popover-presence";
+import { useEffect, useRef } from 'react';
+import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent } from 'react';
+import { useUiStore } from '../stores/use-ui-store';
+import { AppIcon } from './AppIcon';
+import { phaseAttributes, usePopoverPresence } from './ui/popover-presence';
 
-function focusedElement(): HTMLElement | null {
-  return document.activeElement instanceof HTMLElement ? document.activeElement : null;
-}
+const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+const MOD = IS_MAC ? 'Cmd' : 'Ctrl';
 
-/** Focuses `target` while `visible`, and hands focus back to where it was after. */
-function useFocusWhileVisible(visible: boolean, target: RefObject<HTMLElement | null>): void {
-  useEffect(() => {
-    if (!visible) return undefined;
-    const returnTo = focusedElement();
-    target.current?.focus();
-    return () => {
-      returnTo?.focus();
-    };
-  }, [visible, target]);
-}
+const SHORTCUT_GROUPS: readonly {
+  readonly title: string;
+  readonly items: readonly { readonly keys: string; readonly action: string }[];
+}[] = [
+  {
+    title: 'Reading & Focus',
+    items: [
+      { keys: 'F11', action: 'Toggle Focus Reading Mode' },
+      { keys: 'Esc', action: 'Exit Focus Mode / close overlays' },
+      { keys: `${MOD} + F`, action: 'Search inside open document' },
+      { keys: `${MOD} + + / −`, action: 'Zoom in or out' },
+      { keys: `${MOD} + 0`, action: 'Reset reader zoom' },
+      { keys: `${MOD} + B`, action: 'Bookmark current reading location' },
+    ],
+  },
+  {
+    title: 'Panels & Annotations',
+    items: [
+      { keys: `${MOD} + Shift + A`, action: 'Toggle right companion panel' },
+      { keys: `${MOD} + Shift + N`, action: 'Show annotations' },
+      { keys: '?', action: 'Show keyboard shortcuts' },
+    ],
+  },
+  {
+    title: 'Library',
+    items: [
+      { keys: `${MOD} + O`, action: 'Open a document' },
+      { keys: `${MOD} + Shift + O`, action: 'Import documents to the library' },
+    ],
+  },
+];
 
-/** The presence key: the dialog has one content, so it is either shown or not. */
-function presenceKey(open: boolean): true | null {
-  return open ? true : null;
-}
-
-/** Only an open dialog takes focus; a fading one keeps out of the way. */
-function takesFocus(open: boolean, shown: true | null): boolean {
-  return open && shown !== null;
-}
-
-/** Stays mounted; fades out over 100ms, inert, after `open` turns false. */
 export function ShortcutsDialog({ open }: { readonly open: boolean }) {
   const setShortcutsOpen = useUiStore((state) => state.setShortcutsOpen);
+  const presence = usePopoverPresence(open, true);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const { shown, phase } = useModalPresence(presenceKey(open));
-  useFocusWhileVisible(takesFocus(open, shown), closeRef);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  function handleBackdropClick(event: MouseEvent<HTMLDivElement>): void {
+  useEffect(() => {
+    if (!open || !presence.present) return;
+    if (previousFocusRef.current === null && document.activeElement instanceof HTMLElement) {
+      previousFocusRef.current = document.activeElement;
+    }
+    closeRef.current?.focus();
+  }, [open, presence.present]);
+
+  useEffect(() => {
+    if (open) return;
+    const target = previousFocusRef.current;
+    previousFocusRef.current = null;
+    if (target?.isConnected) {
+      target.focus();
+    }
+  }, [open]);
+
+  if (!presence.present) return null;
+  const { phase } = presence;
+
+  function handleDialogKeyDown(event: ReactKeyboardEvent<HTMLDivElement>): void {
+    if (event.key !== 'Tab') return;
+    const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    if (!focusables || focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  function handleBackdropClick(event: ReactMouseEvent<HTMLDivElement>): void {
     if (event.target === event.currentTarget) {
       setShortcutsOpen(false);
     }
   }
 
-  function handleDialogKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
-    if (event.key === "Tab") {
-      event.preventDefault();
-      closeRef.current?.focus();
-    }
-  }
-
-  if (shown === null) return null;
-
   return (
     <div
       {...phaseAttributes(phase)}
-      className="ui-dialog-scrim fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+      className="ui-dialog-scrim fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
       onMouseDown={handleBackdropClick}
     >
       <div
@@ -68,10 +106,10 @@ export function ShortcutsDialog({ open }: { readonly open: boolean }) {
         tabIndex={-1}
         onKeyDown={handleDialogKeyDown}
         data-phase={phase}
-        className="ui-dialog w-[26rem] max-w-[90vw] rounded-xl border border-border-subtle bg-bg-primary p-5 shadow-xl"
+        className="ui-dialog flex max-h-[85vh] w-[28rem] max-w-[92vw] flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-primary shadow-dialog focus:outline-none"
       >
-        <div className="flex items-center justify-between gap-4">
-          <h2 id="shortcuts-dialog-title" className="text-base font-semibold">
+        <div className="flex items-center justify-between gap-4 border-b border-border-subtle px-5 py-4">
+          <h2 id="shortcuts-dialog-title" className="text-base font-semibold tracking-tight text-text-primary">
             Keyboard shortcuts
           </h2>
           <button
@@ -79,22 +117,32 @@ export function ShortcutsDialog({ open }: { readonly open: boolean }) {
             type="button"
             onClick={() => { setShortcutsOpen(false); }}
             aria-label="Close keyboard shortcuts"
-            className="rounded-md border border-border-subtle px-2 py-1 text-sm hover:bg-bg-surface"
+            title="Close (Esc)"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
-            Close
+            <AppIcon name="close" size={16} />
           </button>
         </div>
-        <ul className="mt-4 flex flex-col gap-3">
-          {ACTIVE_SHORTCUTS.map((shortcut) => (
-            <li key={shortcut.keys} className="flex items-center justify-between gap-4">
-              <span className="text-sm">{shortcut.action}</span>
-              <kbd className="shrink-0 rounded-md border border-border-subtle bg-bg-surface px-2 py-0.5 font-mono text-xs">
-                {shortcut.keys}
-              </kbd>
-            </li>
+
+        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-4">
+          {SHORTCUT_GROUPS.map((group) => (
+            <div key={group.title} className="space-y-1.5">
+              <h3 className="text-2xs font-semibold uppercase tracking-[0.06em] text-text-secondary">
+                {group.title}
+              </h3>
+              <ul className="divide-y divide-border-subtle/60 rounded-lg border border-border-subtle/80 bg-bg-surface/40 px-3">
+                {group.items.map((shortcut) => (
+                  <li key={shortcut.keys} className="flex items-center justify-between gap-4 py-2">
+                    <span className="text-xs text-text-primary">{shortcut.action}</span>
+                    <kbd className="shrink-0 rounded-md border border-border-subtle bg-bg-primary px-2 py-0.5 font-mono text-2xs font-medium text-text-primary shadow-2xs">
+                      {shortcut.keys}
+                    </kbd>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-        <p className="mt-4 text-xs text-text-secondary">Press Esc to close.</p>
+        </div>
       </div>
     </div>
   );

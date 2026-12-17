@@ -12,7 +12,7 @@ describe('Settings diagnostics export', () => {
 
   it('reports successful and cancelled native debug-log export outcomes accessibly', async () => {
     exportDebugLog.mockResolvedValueOnce({ status: 'success', bytes: 123, fileName: 'Interleaf-debug-log.jsonl' });
-    render(<AIProviderSettingsModal open={true} onClose={onClose} onProvidersChanged={vi.fn()} initialTarget="ai" />);
+    render(<AIProviderSettingsModal open={true} onClose={onClose} onProvidersChanged={vi.fn()} initialTarget="advanced" />);
     await waitFor(() => { expect(screen.getByTestId('export-debug-log-button')).toBeEnabled(); });
     fireEvent.click(screen.getByTestId('export-debug-log-button'));
     await waitFor(() => {
@@ -27,7 +27,7 @@ describe('Settings diagnostics export', () => {
 
   it('reports debug-log export failures without exposing a destination path', async () => {
     exportDebugLog.mockRejectedValueOnce(new Error('export failed: /Users/alice/private.log'));
-    render(<AIProviderSettingsModal open={true} onClose={onClose} onProvidersChanged={vi.fn()} initialTarget="ai" />);
+    render(<AIProviderSettingsModal open={true} onClose={onClose} onProvidersChanged={vi.fn()} initialTarget="advanced" />);
     await waitFor(() => { expect(screen.getByTestId('export-debug-log-button')).toBeEnabled(); });
     fireEvent.click(screen.getByTestId('export-debug-log-button'));
     await waitFor(() => {

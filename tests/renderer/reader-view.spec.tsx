@@ -224,7 +224,7 @@ describe('ReaderView Component (Phases 4 & 10 UX)', () => {
     expect(toolbar).not.toHaveAttribute('aria-hidden');
     expect(toolbar).toBeVisible();
     expect(screen.getByRole('button', { name: 'Ask AI' })).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Submit selected passage to agent' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Submit to agent (selected passage)' })).toBeVisible();
     useAnnotationStore.getState().setSelection(null, null);
   });
 

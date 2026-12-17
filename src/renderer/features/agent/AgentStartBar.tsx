@@ -74,6 +74,7 @@ export function AgentStartBar({
         data-testid="agent-start-button"
         disabled={blockedReason !== null}
         onClick={onStart}
+        className="disabled:border disabled:border-border-subtle disabled:bg-bg-surface disabled:text-text-secondary disabled:opacity-100"
       >
         Start agent
       </Button>

@@ -251,7 +251,7 @@ test.describe('renderer shell behaviors', () => {
       }, quote);
       const toolbar = app.window.getByTestId('annotation-selection-toolbar');
       await expect(toolbar).toBeVisible();
-      await toolbar.getByRole('button', { name: 'Submit selected passage to agent' }).click();
+      await toolbar.getByRole('button', { name: 'Submit to agent (selected passage)' }).click();
       await expect(app.window.getByTestId('agent-context-summary')).toContainText(quote);
       await expect(app.window.getByLabel('Task description')).toBeFocused();
 
@@ -316,7 +316,7 @@ test.describe('renderer shell behaviors', () => {
         const start = text.indexOf(target); range.setStart(node, start); range.setEnd(node, start + target.length);
         const selection = layer.ownerDocument.getSelection(); selection?.removeAllRanges(); selection?.addRange(range); layer.ownerDocument.dispatchEvent(new Event('selectionchange'));
       }, quote);
-      await app.window.getByTestId('annotation-selection-toolbar').getByRole('button', { name: 'Submit selected passage to agent' }).click();
+      await app.window.getByTestId('annotation-selection-toolbar').getByRole('button', { name: 'Submit to agent (selected passage)' }).click();
       await expect(app.window.getByTestId('agent-context-summary')).toContainText(quote);
       await app.window.getByRole('tab', { name: /Agent/i }).click();
       await selectFakeAgentForTest(app);

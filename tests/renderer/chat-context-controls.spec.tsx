@@ -205,8 +205,8 @@ describe('the context shelf', () => {
     renderHarness({ contextItems: [quote] });
     const summary = screen.getByTestId('chat-context-summary');
 
-    expect(summary).toHaveAccessibleName(`Context, 1 item: ${quote.displayLabel}`);
-    expect(summary).toHaveTextContent(`Context${quote.displayLabel}`);
+    expect(summary).toHaveAccessibleName(`Context ${quote.displayLabel}`);
+    expect(summary).toHaveTextContent(`Context ${quote.displayLabel}`);
     expect(summary).toHaveAttribute('aria-haspopup', 'dialog');
     expect(summary).toHaveAttribute('aria-expanded', 'false');
     // No count for a lone item, and no list painted until it is asked for.
@@ -221,7 +221,7 @@ describe('the context shelf', () => {
   it('summarises several attachments as the first and a count, and lists every one', async () => {
     renderHarness({ contextItems: [quote, pages, note] });
     const summary = screen.getByTestId('chat-context-summary');
-    expect(summary).toHaveAccessibleName(`Context, 3 items: ${quote.displayLabel}`);
+    expect(summary).toHaveAccessibleName(`Context ${quote.displayLabel} +2`);
     expect(summary.querySelector('.chat-context-shelf-count')).toHaveTextContent('+2');
 
     const popover = await openShelfList();
@@ -237,7 +237,7 @@ describe('the context shelf', () => {
     const { removeContext } = renderHarness({ contextItems: [quote, wholeDocument] });
     const summary = screen.getByTestId('chat-context-summary');
     // Attached after the quote, still listed before it.
-    expect(summary).toHaveAccessibleName('Context, 2 items: Entire document');
+    expect(summary).toHaveAccessibleName('Context Entire document +1');
     expect(screen.queryByRole('button', { name: 'Entire document' })).toBeNull();
 
     const popover = await openShelfList();
@@ -246,7 +246,7 @@ describe('the context shelf', () => {
     expect(within(popover).getAllByText('Entire document')).toHaveLength(1);
     fireEvent.click(within(popover).getByRole('button', { name: 'Remove Entire document from AI context' }));
     await waitFor(() => { expect(removeContext).toHaveBeenCalledWith('ctx-whole'); });
-    await waitFor(() => { expect(summary).toHaveAccessibleName(`Context, 1 item: ${quote.displayLabel}`); });
+    await waitFor(() => { expect(summary).toHaveAccessibleName(`Context ${quote.displayLabel}`); });
   });
 
   it('with nothing attached, keeps the wheel and an honest empty line rather than a 0%', async () => {

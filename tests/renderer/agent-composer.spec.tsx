@@ -150,7 +150,7 @@ describe('AgentComposer profile execution defaults, Copy Result, and Resume', ()
     chooseValue(modeSelect, 'auto-isolated');
     await waitFor(() => {
       expect(modeSelect).toHaveAttribute('data-value', 'auto-isolated');
-      expect(screen.getByText(/Git repositories resolve to Isolated Worktree/i)).toBeTruthy();
+      expect(screen.getByText(/Runs in an isolated worktree \(Git\)/i)).toBeTruthy();
     });
   });
 

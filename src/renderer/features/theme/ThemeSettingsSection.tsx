@@ -117,10 +117,12 @@ export function ThemeSettingsSection({ settings, onChange }: ThemeSettingsSectio
                   far into a group still sits under that group's name. */}
               <div
                 data-testid={`theme-group-${group.appearance}-heading`}
-                className="sticky top-0 z-10 flex items-baseline gap-2 bg-bg-primary py-1 text-xs font-medium text-text-secondary"
+                className="sticky top-0 z-10 flex items-center gap-2 bg-bg-primary py-1.5 text-xs font-semibold text-text-primary"
               >
                 <span id={`theme-group-${group.appearance}-label`}>{group.title}</span>
-                <span className="font-normal">{members.length}</span>
+                <span className="rounded-full bg-bg-surface px-1.5 py-0.5 text-2xs font-medium tabular-nums text-text-secondary">
+                  {members.length}
+                </span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {members.map((palette) => {
@@ -147,18 +149,20 @@ export function ThemeSettingsSection({ settings, onChange }: ThemeSettingsSectio
                         checked ? 'border-accent ring-1 ring-accent' : 'border-border-subtle hover:border-border-strong'
                       )}
                     >
-                      <ThemePreview palette={palette.id} className="aspect-[5/3] w-full" />
-                      {checked && (
-                        <span
-                          aria-hidden="true"
-                          data-testid="theme-option-check"
-                          className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-accent text-on-accent shadow-sm"
-                        >
-                          <AppIcon name="check" size={12} />
-                        </span>
-                      )}
-                      <span className="truncate px-3 pt-2 text-sm font-medium text-text-primary">{shortLabel(palette)}</span>
-                      <span id={`theme-mood-${palette.id}`} className="px-3 pb-3 pt-0.5 text-xs text-text-secondary">{palette.mood}</span>
+                      <ThemePreview palette={palette.id} className="aspect-[5/3] w-full border-b border-border-subtle/70" />
+                      <span className="flex items-center justify-between gap-2 px-3 pt-2.5">
+                        <span className="truncate text-sm font-semibold text-text-primary">{shortLabel(palette)}</span>
+                        {checked && (
+                          <span
+                            aria-hidden="true"
+                            data-testid="theme-option-check"
+                            className="flex size-4 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent"
+                          >
+                            <AppIcon name="check" size={10} />
+                          </span>
+                        )}
+                      </span>
+                      <span id={`theme-mood-${palette.id}`} className="px-3 pb-3 pt-1 text-xs leading-snug text-text-secondary">{palette.mood}</span>
                     </button>
                   );
                 })}

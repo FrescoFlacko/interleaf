@@ -41,7 +41,10 @@ export function selectionToolbarPosition(selection: ToolbarRect, size: ToolbarSi
   const spaceBelow = bounds.top + bounds.height - (selection.top + selection.height);
   const above = selection.top - size.height - MARGIN;
   const below = selection.top + selection.height + MARGIN;
-  const rawTop = spaceAbove < size.height + MARGIN && spaceBelow >= size.height + MARGIN ? below : above;
+  // Require generous room above so the toolbar never overlaps lines near the top
+  // of a page; when space above is tight, flip cleanly below the selection.
+  const needsBelow = spaceAbove < size.height + 64 && spaceBelow >= size.height + MARGIN;
+  const rawTop = needsBelow ? below : above;
   const top = Math.max(minTop, Math.min(maxTop, rawTop));
   return { left, top, maxWidth };
 }

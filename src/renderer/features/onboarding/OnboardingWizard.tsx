@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { ONBOARDING_STAGES, type OnboardingStage } from '@shared/constants/onboarding';
 import { AppIcon } from '../../components/AppIcon';
+import interleafLogo from '../../assets/interleaf-logo.png';
 import { Button } from '../../components/ui/button';
 import { useOnboardingStore, type OnboardingExitReason } from '../../stores/use-onboarding-store';
 import type { OnboardingProviderRow } from './onboarding-rows';
@@ -78,7 +79,7 @@ function StageExit({
 }): ReactElement | null {
   if (current === 'welcome') {
     return (
-      <Button variant="ghost" size="sm" data-testid="onboarding-start-reading" onClick={() => { onClose('dismissed'); }}>
+      <Button variant="outline" size="sm" data-testid="onboarding-start-reading" onClick={() => { onClose('dismissed'); }}>
         Start reading
       </Button>
     );
@@ -164,7 +165,7 @@ export function OnboardingWizard(): ReactElement | null {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/40 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/45 p-4 backdrop-blur-[2px]">
       <div
         ref={dialogRef}
         role="dialog"
@@ -173,25 +174,46 @@ export function OnboardingWizard(): ReactElement | null {
         tabIndex={-1}
         data-testid="onboarding-wizard"
         data-stage={current}
-        className="flex max-h-[92vh] w-full max-w-2xl min-w-0 flex-col overflow-hidden rounded-xl border border-border-subtle bg-bg-primary shadow-xl"
+        className="flex max-h-[92vh] w-full max-w-2xl min-w-0 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-primary shadow-dialog outline-none focus:outline-none focus-visible:outline-none"
       >
-        <div className="flex min-w-0 items-start justify-between gap-4 border-b border-border-subtle px-5 py-4">
-          <div className="flex min-w-0 flex-col gap-1">
-            <p className="text-2xs font-medium uppercase tracking-[0.08em] text-text-secondary">
-              Step {stepNumber(current)} of {MODAL_STAGES.length}
-            </p>
-            <h2 id="onboarding-title" className="text-balance text-base font-semibold text-text-primary">
-              {STAGE_TITLES[current]}
-            </h2>
+        <div className="flex min-w-0 items-start justify-between gap-4 border-b border-border-subtle px-6 py-5">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
+              <img src={interleafLogo} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+            </span>
+            <div className="flex min-w-0 flex-col gap-1">
+              <div className="flex items-center gap-2.5">
+                <p className="text-2xs font-medium uppercase tracking-[0.08em] text-text-secondary">
+                  Step {stepNumber(current)} of {MODAL_STAGES.length}
+                </p>
+                <div aria-hidden="true" className="flex items-center gap-1">
+                  {MODAL_STAGES.map((stageItem, idx) => (
+                    <span
+                      key={stageItem}
+                      className={`h-1.5 rounded-full transition-all ${
+                        idx === position
+                          ? 'w-4 bg-accent'
+                          : idx < position
+                            ? 'w-1.5 bg-accent/50'
+                            : 'w-1.5 bg-border-subtle'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <h2 id="onboarding-title" className="text-balance text-lg font-semibold tracking-tight text-text-primary">
+                {STAGE_TITLES[current]}
+              </h2>
+            </div>
           </div>
           <button
             type="button"
             onClick={() => { closeWizard('finish-later'); }}
             aria-label="Close setup"
             data-testid="onboarding-close"
-            className="rounded p-1 text-text-secondary hover:bg-bg-surface hover:text-text-primary focus-visible:ring-2 focus-visible:ring-focus-ring"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-secondary transition-colors hover:bg-bg-surface hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
-            <AppIcon name="close" size={15} />
+            <AppIcon name="close" size={16} />
           </button>
         </div>
 
@@ -209,17 +231,30 @@ export function OnboardingWizard(): ReactElement | null {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle bg-bg-surface/40 px-6 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              data-testid="onboarding-finish-later"
-              onClick={() => { closeWizard('finish-later'); }}
-            >
-              Finish later
-            </Button>
-            <StageExit current={current} onClose={closeWizard} onSkipDefaults={skipDefaults} />
+            {current === 'welcome' ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                data-testid="onboarding-finish-later"
+                onClick={() => { closeWizard('finish-later'); }}
+              >
+                Skip setup
+              </Button>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  data-testid="onboarding-finish-later"
+                  onClick={() => { closeWizard('finish-later'); }}
+                >
+                  Finish later
+                </Button>
+                <StageExit current={current} onClose={closeWizard} onSkipDefaults={skipDefaults} />
+              </>
+            )}
           </div>
           {footerNote !== undefined && (
             <p className="min-w-0 flex-1 text-2xs leading-[1.5] text-text-secondary" data-testid="onboarding-footer-note">

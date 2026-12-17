@@ -12,7 +12,7 @@ const CAPTION = 'text-xs text-text-secondary';
 function profileCaption(profile: AgentProfile | undefined): string {
   if (profile === undefined) return 'No agent profile selected.';
   if (!isInstalled(profile)) return `${profile.detection.errorMessage ?? 'Executable not found'}. Choose an installed agent to run.`;
-  return profile.capabilities.nativeSandbox ? 'Installed · sandbox capable' : 'Installed · isolated sandbox default';
+  return profile.capabilities.nativeSandbox ? 'Installed · Sandboxed' : 'Installed · Isolated';
 }
 
 function useProfileState() {
@@ -62,7 +62,7 @@ export function AgentProfileNotes(): ReactElement {
       {stale !== null && <StaleBadge profile={stale} />}
       {/* A floor on the caption's width: beside the badge and the link it
           wraps onto its own line rather than shrinking to one word per line. */}
-      <p id="agent-profile-help" className={`${CAPTION} min-w-48 flex-1`} data-testid="agent-profile-caption">
+      <p id="agent-profile-help" className={`${CAPTION} min-w-0 flex-1 truncate`} data-testid="agent-profile-caption">
         {profileCaption(selectedProfile)}
       </p>
       <Button

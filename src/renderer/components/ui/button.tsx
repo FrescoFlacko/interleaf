@@ -46,7 +46,7 @@ const buttonVariants = variants(
          * Its colours are fixed rather than themed because the surface beneath
          * is an arbitrary cover image, not a themed background.
          */
-        overlay: `bg-white/20 text-white backdrop-blur-[2px] hover:bg-white/35 ${COVER_SAFE_FOCUS}`,
+        overlay: `bg-black/58 text-white ring-1 ring-white/20 backdrop-blur-[4px] hover:bg-black/78 ${COVER_SAFE_FOCUS}`,
       },
       size: {
         /** 28 px chip, the companion's compact control height. */
@@ -58,7 +58,7 @@ const buttonVariants = variants(
         /** 36 px, a primary composer action such as Start. */
         lg: 'h-9 px-4 text-sm',
         /** Text-only; the control brings its own box. */
-        inline: 'text-xs',
+        inline: 'min-h-6 py-0.5 text-xs',
         /** 28 px square icon-only control. */
         icon: 'size-7 p-0',
       },

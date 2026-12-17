@@ -15,10 +15,13 @@ export type SettingsSection =
   | 'advanced'
   | 'about';
 
+type SettingsRailGroup = 'Reading' | 'AI & Agents' | 'System';
+
 export type SettingsRailEntry = {
   readonly id: SettingsRailId;
   readonly label: string;
   readonly section: SettingsSection;
+  readonly group: SettingsRailGroup;
 };
 
 /**
@@ -31,21 +34,21 @@ export type SettingsRailEntry = {
  * directories and sandboxing keep their own named entries.
  */
 export const SETTINGS_RAIL: readonly SettingsRailEntry[] = [
-  { id: 'general', label: 'General', section: 'general' },
-  { id: 'reader', label: 'Reader', section: 'reader' },
-  { id: 'theme', label: 'Theme', section: 'theme' },
-  { id: 'appearance', label: 'Appearance', section: 'appearance' },
-  { id: 'library', label: 'Library', section: 'library' },
-  { id: 'ai', label: 'AI Providers', section: 'ai' },
-  { id: 'custom-profiles', label: 'Custom Profiles', section: 'custom-profiles' },
-  { id: 'working-directories', label: 'Agent Working Directories', section: 'working-directories' },
-  { id: 'sandboxing', label: 'Agent Sandboxing', section: 'sandboxing' },
-  { id: 'privacy', label: 'Privacy', section: 'privacy' },
-  { id: 'advanced', label: 'Advanced', section: 'advanced' },
-  { id: 'about', label: 'About & Updates', section: 'about' },
+  { id: 'general', label: 'General', section: 'general', group: 'Reading' },
+  { id: 'reader', label: 'Reader', section: 'reader', group: 'Reading' },
+  { id: 'theme', label: 'Theme', section: 'theme', group: 'Reading' },
+  { id: 'appearance', label: 'Appearance', section: 'appearance', group: 'Reading' },
+  { id: 'library', label: 'Library', section: 'library', group: 'Reading' },
+  { id: 'ai', label: 'AI Providers', section: 'ai', group: 'AI & Agents' },
+  { id: 'custom-profiles', label: 'Custom Profiles', section: 'custom-profiles', group: 'AI & Agents' },
+  { id: 'working-directories', label: 'Working Directories', section: 'working-directories', group: 'AI & Agents' },
+  { id: 'sandboxing', label: 'Sandboxing', section: 'sandboxing', group: 'AI & Agents' },
+  { id: 'privacy', label: 'Privacy', section: 'privacy', group: 'System' },
+  { id: 'advanced', label: 'Advanced', section: 'advanced', group: 'System' },
+  { id: 'about', label: 'About & Updates', section: 'about', group: 'System' },
 ];
 
-const DEFAULT_ENTRY: SettingsRailEntry = { id: 'ai', label: 'AI Providers', section: 'ai' };
+const DEFAULT_ENTRY: SettingsRailEntry = { id: 'ai', label: 'AI Providers', section: 'ai', group: 'AI & Agents' };
 
 /**
  * The entry a deep link names, falling back to the dialog's default section.

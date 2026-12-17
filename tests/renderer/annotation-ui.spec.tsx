@@ -285,7 +285,7 @@ describe('annotation renderer UX', () => {
     document.body.appendChild(task);
     selectPassage();
     renderWithChatStore(chat, <AnnotationSelectionToolbar />);
-    fireEvent.click(screen.getByRole('button', { name: 'Submit selected passage to agent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit to agent (selected passage)' }));
     await waitFor(() => { expect(document.activeElement).toBe(task); });
     expect(useUiStore.getState()).toMatchObject({ rightOpen: true, rightTab: 'agent' });
     expect(useAgentStore.getState().contextPacket).toMatchObject({
@@ -583,7 +583,7 @@ describe('annotation renderer UX', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add note' }));
     const toolbar = screen.getByTestId('annotation-selection-toolbar');
     const note = screen.getByRole('textbox', { name: 'Note on selected text' });
-    expect(toolbar.style.top).toBe('92px');
+    expect(Number.parseInt(toolbar.style.top, 10)).toBeGreaterThanOrEqual(320);
 
     height = 680;
     act(() => { for (const notify of notices) notify(); });
@@ -599,7 +599,7 @@ describe('annotation renderer UX', () => {
   it('draws every selection action from one button recipe, with Ask AI as the accent', () => {
     selectPassage();
     renderWithChatStore(chat, <AnnotationSelectionToolbar />);
-    const names = ['Add note', 'Copy', 'Ask AI', 'Submit selected passage to agent'];
+    const names = ['Add note', 'Copy', 'Ask AI', 'Submit to agent (selected passage)'];
     const classes = names.map((name) => screen.getByRole('button', { name }).className);
     for (const className of classes) {
       expect(className).toContain('h-7');
@@ -761,7 +761,7 @@ describe('annotation renderer UX', () => {
     renderWithChatStore(chat, <AnnotationSelectionToolbar />);
 
     // 1. Try submit to agent -> shows action error
-    fireEvent.click(screen.getByRole('button', { name: 'Submit selected passage to agent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit to agent (selected passage)' }));
     await waitFor(() => {
       expect(screen.getByRole('alert')).toHaveTextContent('Agent context is limited to 256,000 characters');
     });
@@ -937,7 +937,7 @@ describe('annotation renderer UX', () => {
       enterFocusMode();
       renderWithChatStore(chat, <AnnotationSelectionToolbar />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Submit selected passage to agent' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit to agent (selected passage)' }));
       await waitFor(() => { expect(document.activeElement).toBe(task); });
       const ui = useUiStore.getState();
       expect(ui.focusMode).toBe(false);
@@ -960,7 +960,7 @@ describe('annotation renderer UX', () => {
       enterFocusMode();
       renderWithChatStore(chat, <AnnotationSelectionToolbar />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Submit selected passage to agent' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Submit to agent (selected passage)' }));
       await waitFor(() => {
         expect(screen.getByRole('alert')).toHaveTextContent('Agent context is limited to 256,000 characters');
       });

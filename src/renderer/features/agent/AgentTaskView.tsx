@@ -64,7 +64,7 @@ export function AgentTaskView({ activeDocument, onModeChange, onModelChange }: A
         />
       </div>
 
-      <ScrollArea className="flex flex-col gap-3.5 px-4 pt-4 pb-4">
+      <ScrollArea className="flex flex-col gap-3.5 px-4 pt-4 pb-8">
         <AgentTaskCard activeDocument={activeDocument} disabled={settingsLocked} />
         <AgentRunSettings disabled={settingsLocked} onModeChange={onModeChange} onModelChange={onModelChange} />
       </ScrollArea>

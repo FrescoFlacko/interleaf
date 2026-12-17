@@ -410,7 +410,7 @@ describe('ChatPanel', () => {
     // opened on demand; the model picker stays in the footer below the field.
     const contextBar = screen.getByTestId('chat-context-bar');
     expect(contextBar).toHaveAttribute('data-context-layout', 'shelf');
-    expect(screen.getByTestId('chat-context-summary')).toHaveAccessibleName('Context, 1 item: “Quorum consensus is guaranteed”');
+    expect(screen.getByTestId('chat-context-summary')).toHaveAccessibleName('Context “Quorum consensus is guaranteed”');
     expect(screen.queryByTestId('chat-context-list')).toBeNull();
     expect(document.querySelector('.chat-design-controls')?.contains(screen.getByTestId('chat-model-picker'))).toBe(true);
     expect(contextBar.compareDocumentPosition(screen.getByLabelText('Message Reader AI')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -1119,7 +1119,7 @@ describe('ChatPanel', () => {
     }));
     listContext.mockResolvedValueOnce(manyContextItems);
     renderWithChatStore(chat, <ChatPanel />);
-    const summary = await screen.findByRole('button', { name: 'Context, 20 items: Pages 1–1' });
+    const summary = await screen.findByRole('button', { name: 'Context Pages 1–1 +19' });
     expect(summary.querySelector('.chat-context-shelf-count')).toHaveTextContent('+19');
     expect(screen.getByTestId('chat-context-bar')).toHaveAttribute('data-context-layout', 'shelf');
     fireEvent.click(summary);
@@ -1129,7 +1129,7 @@ describe('ChatPanel', () => {
 
   it('removes context item when remove button is clicked', async () => {
     renderWithChatStore(chat, <ChatPanel />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Context, 1 item: “Quorum consensus is guaranteed”' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Context “Quorum consensus is guaranteed”' }));
     const removeBtn = await screen.findByRole('button', {
       name: 'Remove “Quorum consensus is guaranteed” from AI context',
     });

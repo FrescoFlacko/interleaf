@@ -550,7 +550,7 @@
   .chat-model-trigger-badge-icon { display: block; }
   .chat-model-trigger-badge-text { display: none; }
 }
-.chat-model-trigger-caret { flex: none; margin-left: auto; color: var(--text-secondary); }
+.chat-model-trigger-caret { flex: none; margin-left: 2px; color: var(--text-secondary); }
 /* Send and Stop: a 28px round icon button, filled only when it can act. Stop
    is a square glyph in the danger colour, so it differs in shape as well. */
 .chat-design-send {
@@ -624,7 +624,7 @@
    fill the composer and never send. */
 .chat-design-follow-ups { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-top: -8px; }
 .chat-design-follow-ups-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.chat-design-follow-ups-label { color: var(--text-secondary); font: 400 11px/1 'JetBrains Mono', monospace; letter-spacing: .04em; }
+.chat-design-follow-ups-label { color: var(--text-secondary); font: 500 11px/1.2 'Inter', Arial, sans-serif; letter-spacing: .01em; }
 .chat-design-follow-ups-refresh {
   display: inline-flex;
   align-items: center;

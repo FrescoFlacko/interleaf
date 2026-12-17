@@ -131,9 +131,17 @@ export function PrivacySettingsSection({ settings, onChange }: SettingsSectionPr
   );
 }
 
-export function AdvancedSettingsSection({ settings, onChange }: SettingsSectionProps) {
+export function AdvancedSettingsSection({
+  settings,
+  onChange,
+  onExportDebugLog,
+  exportingDebugLog,
+}: SettingsSectionProps & {
+  readonly onExportDebugLog?: (() => void) | undefined;
+  readonly exportingDebugLog?: boolean | undefined;
+}) {
   return (
-    <section aria-labelledby="settings-advanced-heading">
+    <section aria-labelledby="settings-advanced-heading" className="space-y-4">
       <SettingsSectionHeader id="settings-advanced-heading" title="Advanced" description="Security boundaries, provider validation, content sanitization, and database migrations are enforced by the application and are not mutable from here." />
       <label className="flex max-w-md items-start gap-2 text-xs text-text-secondary">
         <input
@@ -143,13 +151,28 @@ export function AdvancedSettingsSection({ settings, onChange }: SettingsSectionP
           onChange={(event) => {
             onChange({ ...settings, advanced: { ...settings.advanced, debugLogging: event.target.checked } });
           }}
-          className="mt-0.5"
+          className="mt-0.5 accent-accent"
         />
         <span>
           <span className="font-medium text-text-primary">Record diagnostic debug logging</span>
-          <span className="mt-1 block text-2xs leading-relaxed">Adds detailed records to the existing bounded, redacted local log, which you can export from General. Document bodies, prompts, context packets, credentials, and raw agent output stay excluded. Takes effect immediately; no restart is needed.</span>
+          <span className="mt-1 block text-2xs leading-relaxed">Adds detailed records to the bounded, redacted local log. Document bodies, prompts, context packets, credentials, and raw agent output stay excluded. Takes effect immediately; no restart is needed.</span>
         </span>
       </label>
+      {onExportDebugLog && (
+        <div className="pt-1">
+          <button
+            type="button"
+            data-testid="export-debug-log-button"
+            onClick={onExportDebugLog}
+            disabled={exportingDebugLog}
+            aria-describedby="debug-log-export-help"
+            className="inline-flex h-8 items-center rounded-lg border border-border-subtle bg-bg-primary px-3 text-xs font-medium text-text-primary transition-colors hover:bg-bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring disabled:opacity-50"
+          >
+            {exportingDebugLog ? 'Exporting…' : 'Export Debug Log'}
+          </button>
+          <span id="debug-log-export-help" className="sr-only">Opens a native Save dialog and exports sanitized bounded application diagnostics.</span>
+        </div>
+      )}
     </section>
   );
 }

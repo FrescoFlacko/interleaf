@@ -182,7 +182,7 @@ export function CompactDrawer({
             onClick={onClose}
             aria-label="Close drawer"
             title="Close drawer (Escape)"
-            className="rounded p-1 text-text-secondary hover:bg-bg-primary hover:text-text-primary"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-bg-primary hover:text-text-primary"
           >
             <AppIcon name="close" size={14} />
           </button>

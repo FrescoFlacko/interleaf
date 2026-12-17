@@ -212,9 +212,9 @@ export function LibraryView() {
       <div
         data-testid="library-file-drop-target"
         {...fileDrop.dropProps}
-        className={`flex-1 overflow-y-auto p-6 ${fileDrop.dropClass}`}
+        className={`flex-1 overflow-y-auto p-6 ${showFirstRunImport ? 'flex flex-col' : ''} ${fileDrop.dropClass}`}
       >
-        <div className="flex flex-col gap-6">
+        <div className={`flex flex-col gap-6 ${showFirstRunImport ? 'my-auto py-4' : ''}`}>
           {/* First-run import hero is shown only after the authoritative
               library summary confirms that there are zero books. */}
           {showFirstRunImport && (
@@ -316,17 +316,15 @@ export function LibraryView() {
           ) : (
             <div
               data-testid="document-list"
-              className="flex flex-col rounded-lg border border-border-subtle bg-bg-primary overflow-hidden shadow-2xs"
+              className="flex flex-col rounded-xl border border-border-subtle bg-bg-primary overflow-hidden shadow-2xs"
             >
-              <div className="flex items-center justify-between border-b border-border-subtle bg-bg-surface px-3 py-2 text-2xs font-semibold text-text-secondary uppercase tracking-wider">
-                <div className="flex-1">Title & Author</div>
-                <div className="flex items-center gap-6">
-                  <div className="w-16">Storage</div>
-                  <div className="w-24 text-right">Progress</div>
-                  <div className="w-20 text-right">Size</div>
-                  <div className="w-24 text-right">Added</div>
-                  <div className="w-16 text-right">Actions</div>
-                </div>
+              <div className="grid grid-cols-[minmax(0,1fr)_88px_76px_72px_92px_64px] items-center gap-3 border-b border-border-subtle bg-bg-surface/80 px-4 py-2.5 text-2xs font-semibold text-text-secondary uppercase tracking-wider">
+                <div>Title &amp; Author</div>
+                <div>Storage</div>
+                <div className="text-right">Progress</div>
+                <div className="text-right">Size</div>
+                <div className="text-right">Added</div>
+                <div className="text-right">Actions</div>
               </div>
               {documents.map((doc) => (
                 <DocumentListItem

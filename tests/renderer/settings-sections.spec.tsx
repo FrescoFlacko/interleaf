@@ -199,7 +199,7 @@ describe('Settings preference and policy sections', () => {
     });
 
     it('persists an isolated default execution mode and never offers container sandbox', async () => {
-      await openSection('Agent Sandboxing');
+      await openSection('Sandboxing');
 
       const select = screen.getByTestId('settings-agent-default-execution-mode');
       expect(select).toHaveAttribute('data-value', 'auto-isolated');
@@ -229,7 +229,7 @@ describe('Settings preference and policy sections', () => {
         ...stored,
         agent: { ...stored.agent, defaultExecutionMode: 'container-sandbox' },
       });
-      await openSection('Agent Sandboxing');
+      await openSection('Sandboxing');
 
       // The persisted value stays valid and untouched; the editor shows a mode
       // that can actually run, and nothing is written until the user chooses.

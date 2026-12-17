@@ -347,7 +347,7 @@ describe('AgentComposer model control', () => {
     mountApi([custom]);
     useAgentStore.setState({ documentId: fixtureDocument.id, profiles: [custom], selectedProfileId: 'custom:1', selectedModel: null, hydrated: true });
     render(<AgentComposer />);
-    expect(await screen.findByText(/Add a default model to this custom profile/)).toBeInTheDocument();
+    expect(await screen.findByText(/Add a default model under Custom profiles/)).toBeInTheDocument();
     expect(screen.queryByTestId('agent-open-model-settings')).toBeNull();
   });
 

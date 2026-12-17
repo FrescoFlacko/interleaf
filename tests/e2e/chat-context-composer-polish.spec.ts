@@ -120,7 +120,7 @@ test.describe('Reader Chat context controls and composer recovery', () => {
     }).toBe(1);
     // Shown once, on the shelf; Add context now reports it as added.
     const summary = contextBar.getByTestId('chat-context-summary');
-    await expect(summary).toHaveAccessibleName('Context, 1 item: Entire document');
+    await expect(summary).toHaveAccessibleName('Context Entire document');
     await addTrigger.click();
     await expect(addPopover.getByRole('button', { name: 'Entire document' })).toBeDisabled();
     await expect(addPopover.getByRole('button', { name: 'Entire document' })).toHaveAccessibleDescription('Added');

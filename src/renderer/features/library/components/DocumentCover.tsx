@@ -59,7 +59,9 @@ type DocumentCoverProps = {
 export function DocumentCover({ document: doc, preview }: DocumentCoverProps) {
   const webSource = doc.source?.kind === 'web' ? doc.source : null;
   const siteName = webSource?.siteName?.trim() ?? '';
-  const attribution = siteName.length > 0 ? siteName : doc.author ?? '';
+  // Only web articles print a site attribution on the cover artwork; books show
+  // their author once in the card footer below so the author is never repeated.
+  const attribution = siteName;
 
   return (
     <div
@@ -72,12 +74,19 @@ export function DocumentCover({ document: doc, preview }: DocumentCoverProps) {
       {preview.coverAssetUrl === null ? (
         <div
           data-testid={`generated-cover-${doc.id}`}
-          // The card's aspect is fixed, so width-relative padding reproduces
-          // the reference's 24px/18px/78px inset on a 200x300 card at every
-          // column width. A height-relative bottom inset is not available:
-          // percentage padding always resolves against the inline size.
-          className={`flex h-full w-full flex-col gap-2.5 px-[9%] pt-[12%] pb-[39%] ${coverGradientClass(doc.id)}`}
+          // Subtle editorial book-spine groove on the left + generous top space
+          // so the generated cover reads as a real book jacket without fighting
+          // the bottom title/author footer.
+          className={`relative flex h-full w-full flex-col gap-2.5 pl-[13%] pr-[18%] pt-[14%] pb-[22%] ${coverGradientClass(doc.id)}`}
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-linear-to-r from-black/28 via-white/8 to-transparent"
+          />
+          <span
+            aria-hidden="true"
+            className="mb-1 h-0.5 w-7 rounded-full bg-white/35"
+          />
           {webSource !== null && (
             <span className="font-mono text-2xs font-medium uppercase leading-[1.3] tracking-[0.14em] text-white">
               Web article
@@ -101,7 +110,7 @@ export function DocumentCover({ document: doc, preview }: DocumentCoverProps) {
           alt={`Cover of ${doc.title}`}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover object-top"
+          className="ml-cover-image h-full w-full object-cover object-top"
           onLoad={preview.onCoverLoad}
           onError={preview.onCoverError}
         />

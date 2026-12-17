@@ -28,7 +28,7 @@ export function credentialStorageNotice(
   if (storage === null || storage.available) return null;
   if (storage.platform !== 'linux') return OTHER_PLATFORM_NOTICE;
   const cause = LINUX_CAUSE[storage.backend] ?? LINUX_DEFAULT_CAUSE;
-  return `Credential storage is unavailable: ${cause}. On Omarchy or Arch, install and unlock gnome-keyring (pacman -S gnome-keyring libsecret) so it starts with your Hyprland session, then restart Interleaf.`;
+  return `Credential storage is unavailable: ${cause}. Install and unlock an OS secret service (such as gnome-keyring or KWallet) for your desktop session, then restart Interleaf.`;
 }
 
 /** Whether a credential write is refused before it is attempted. */
@@ -69,7 +69,7 @@ export function CredentialStorageNotice({
       id={CREDENTIAL_STORAGE_NOTE_ID}
       role="status"
       data-testid="openrouter-storage-unavailable"
-      className="settings-field-note text-warning"
+      className="settings-field-note block rounded-lg border border-warning/30 bg-warning/8 px-3 py-2 text-xs leading-relaxed text-warning"
     >
       {notice}
     </span>
